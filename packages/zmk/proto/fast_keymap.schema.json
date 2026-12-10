@@ -1,0 +1,626 @@
+{
+  "nested": {
+    "cormoran": {
+      "nested": {
+        "fast_keymap": {
+          "nested": {
+            "Request": {
+              "oneofs": {
+                "requestType": {
+                  "oneof": [
+                    "getSnapshot",
+                    "listBehaviors",
+                    "getBehaviors",
+                    "getLayer",
+                    "getDefaultLayer",
+                    "getEditedLayer",
+                    "getPhysicalLayouts",
+                    "getPhysicalLayout",
+                    "getLayers",
+                    "getPending"
+                  ]
+                }
+              },
+              "fields": {
+                "getSnapshot": {
+                  "type": "bool",
+                  "id": 1
+                },
+                "listBehaviors": {
+                  "type": "ListBehaviorsRequest",
+                  "id": 2
+                },
+                "getBehaviors": {
+                  "type": "GetBehaviorsRequest",
+                  "id": 3
+                },
+                "getLayer": {
+                  "type": "GetLayerRequest",
+                  "id": 4
+                },
+                "getDefaultLayer": {
+                  "type": "GetLayerRequest",
+                  "id": 5
+                },
+                "getEditedLayer": {
+                  "type": "GetLayerRequest",
+                  "id": 6
+                },
+                "getPhysicalLayouts": {
+                  "type": "GetPhysicalLayoutsRequest",
+                  "id": 7
+                },
+                "getPhysicalLayout": {
+                  "type": "GetPhysicalLayoutRequest",
+                  "id": 8
+                },
+                "getLayers": {
+                  "type": "GetLayersRequest",
+                  "id": 9
+                },
+                "getPending": {
+                  "type": "bool",
+                  "id": 10
+                }
+              }
+            },
+            "Response": {
+              "oneofs": {
+                "responseType": {
+                  "oneof": [
+                    "error",
+                    "snapshot",
+                    "listBehaviors",
+                    "getBehaviors",
+                    "getLayer",
+                    "getDefaultLayer",
+                    "getEditedLayer",
+                    "getPhysicalLayouts",
+                    "getPhysicalLayout",
+                    "getLayers",
+                    "getPending"
+                  ]
+                }
+              },
+              "fields": {
+                "error": {
+                  "type": "ErrorResponse",
+                  "id": 1
+                },
+                "snapshot": {
+                  "type": "Snapshot",
+                  "id": 2
+                },
+                "listBehaviors": {
+                  "type": "ListBehaviorsResponse",
+                  "id": 3
+                },
+                "getBehaviors": {
+                  "type": "GetBehaviorsResponse",
+                  "id": 4
+                },
+                "getLayer": {
+                  "type": "Layer",
+                  "id": 5
+                },
+                "getDefaultLayer": {
+                  "type": "Layer",
+                  "id": 6
+                },
+                "getEditedLayer": {
+                  "type": "EditedLayer",
+                  "id": 7
+                },
+                "getPhysicalLayouts": {
+                  "type": "PhysicalLayoutsResponse",
+                  "id": 8
+                },
+                "getPhysicalLayout": {
+                  "type": "PhysicalLayoutResponse",
+                  "id": 9
+                },
+                "getLayers": {
+                  "type": "GetLayersResponse",
+                  "id": 10
+                },
+                "getPending": {
+                  "type": "PendingResponse",
+                  "id": 11
+                }
+              }
+            },
+            "GetLayerRequest": {
+              "fields": {
+                "layerId": {
+                  "type": "uint32",
+                  "id": 1
+                }
+              }
+            },
+            "GetLayersRequest": {
+              "fields": {
+                "layerIds": {
+                  "rule": "repeated",
+                  "type": "uint32",
+                  "id": 1
+                }
+              }
+            },
+            "GetLayersResponse": {
+              "fields": {
+                "layers": {
+                  "rule": "repeated",
+                  "type": "Layer",
+                  "id": 1
+                }
+              }
+            },
+            "ErrorCode": {
+              "values": {
+                "ERR_GENERIC": 0,
+                "ERR_INVALID_LAYER": 1,
+                "ERR_INVALID_BEHAVIOR": 2,
+                "ERR_INVALID_LAYOUT": 3
+              }
+            },
+            "ErrorResponse": {
+              "fields": {
+                "code": {
+                  "type": "ErrorCode",
+                  "id": 1
+                }
+              }
+            },
+            "Snapshot": {
+              "fields": {
+                "definitionVersion": {
+                  "type": "uint32",
+                  "id": 1
+                },
+                "behaviorsFp": {
+                  "type": "uint32",
+                  "id": 2
+                },
+                "defaultKeymapFp": {
+                  "type": "uint32",
+                  "id": 3
+                },
+                "keymapFp": {
+                  "type": "uint32",
+                  "id": 4
+                },
+                "physicalLayoutFp": {
+                  "type": "uint32",
+                  "id": 5
+                },
+                "behaviorCount": {
+                  "type": "uint32",
+                  "id": 6
+                },
+                "maxLayerNameLength": {
+                  "type": "uint32",
+                  "id": 7
+                },
+                "availableLayers": {
+                  "type": "uint32",
+                  "id": 8
+                },
+                "activeLayoutIndex": {
+                  "type": "uint32",
+                  "id": 9
+                },
+                "layers": {
+                  "rule": "repeated",
+                  "type": "LayerFingerprint",
+                  "id": 10
+                },
+                "defFpBits": {
+                  "type": "uint32",
+                  "id": 11
+                }
+              }
+            },
+            "LayerFingerprint": {
+              "fields": {
+                "id": {
+                  "type": "uint32",
+                  "id": 1
+                },
+                "name": {
+                  "type": "string",
+                  "id": 2
+                },
+                "bindingCount": {
+                  "type": "uint32",
+                  "id": 3
+                },
+                "fp": {
+                  "type": "uint32",
+                  "id": 4
+                },
+                "defaultFp": {
+                  "type": "uint32",
+                  "id": 5
+                },
+                "editedCount": {
+                  "type": "uint32",
+                  "id": 6
+                }
+              }
+            },
+            "BehaviorDetailsMode": {
+              "values": {
+                "BEHAVIOR_DETAILS_NONE": 0,
+                "BEHAVIOR_DETAILS_CUSTOM": 1,
+                "BEHAVIOR_DETAILS_ALL": 2
+              }
+            },
+            "ListBehaviorsRequest": {
+              "fields": {
+                "details": {
+                  "type": "BehaviorDetailsMode",
+                  "id": 1
+                },
+                "includeAlias": {
+                  "type": "bool",
+                  "id": 2
+                },
+                "excludeDisplayName": {
+                  "type": "bool",
+                  "id": 3
+                }
+              }
+            },
+            "ListBehaviorsResponse": {
+              "fields": {
+                "behaviors": {
+                  "rule": "repeated",
+                  "type": "BehaviorSummary",
+                  "id": 1
+                }
+              }
+            },
+            "BehaviorSummary": {
+              "fields": {
+                "localId": {
+                  "type": "uint32",
+                  "id": 1
+                },
+                "defFp": {
+                  "type": "uint32",
+                  "id": 2
+                },
+                "details": {
+                  "type": "BehaviorDetails",
+                  "id": 3
+                }
+              }
+            },
+            "BehaviorDetails": {
+              "fields": {
+                "displayName": {
+                  "type": "string",
+                  "id": 1
+                },
+                "alias": {
+                  "type": "string",
+                  "id": 2
+                },
+                "metadata": {
+                  "rule": "repeated",
+                  "type": "BehaviorBindingParametersSet",
+                  "id": 3
+                }
+              }
+            },
+            "GetBehaviorsRequest": {
+              "fields": {
+                "behaviorIds": {
+                  "rule": "repeated",
+                  "type": "uint32",
+                  "id": 1
+                },
+                "includeAlias": {
+                  "type": "bool",
+                  "id": 2
+                },
+                "excludeDisplayName": {
+                  "type": "bool",
+                  "id": 3
+                }
+              }
+            },
+            "GetBehaviorsResponse": {
+              "fields": {
+                "behaviors": {
+                  "rule": "repeated",
+                  "type": "BehaviorEntry",
+                  "id": 1
+                }
+              }
+            },
+            "BehaviorEntry": {
+              "fields": {
+                "id": {
+                  "type": "uint32",
+                  "id": 1
+                },
+                "details": {
+                  "type": "BehaviorDetails",
+                  "id": 2
+                }
+              }
+            },
+            "BehaviorBindingParametersSet": {
+              "fields": {
+                "param1": {
+                  "rule": "repeated",
+                  "type": "BehaviorParameterValueDescription",
+                  "id": 1
+                },
+                "param2": {
+                  "rule": "repeated",
+                  "type": "BehaviorParameterValueDescription",
+                  "id": 2
+                }
+              }
+            },
+            "BehaviorParameterValueDescriptionRange": {
+              "fields": {
+                "min": {
+                  "type": "int32",
+                  "id": 1
+                },
+                "max": {
+                  "type": "int32",
+                  "id": 2
+                }
+              }
+            },
+            "BehaviorParameterNil": {
+              "fields": {}
+            },
+            "BehaviorParameterLayerId": {
+              "fields": {}
+            },
+            "BehaviorParameterHidUsage": {
+              "fields": {
+                "keyboardMax": {
+                  "type": "uint32",
+                  "id": 1
+                },
+                "consumerMax": {
+                  "type": "uint32",
+                  "id": 2
+                }
+              }
+            },
+            "BehaviorParameterValueDescription": {
+              "oneofs": {
+                "valueType": {
+                  "oneof": [
+                    "nil",
+                    "constant",
+                    "range",
+                    "hidUsage",
+                    "layerId"
+                  ]
+                }
+              },
+              "fields": {
+                "name": {
+                  "type": "string",
+                  "id": 1
+                },
+                "nil": {
+                  "type": "BehaviorParameterNil",
+                  "id": 2
+                },
+                "constant": {
+                  "type": "uint32",
+                  "id": 3
+                },
+                "range": {
+                  "type": "BehaviorParameterValueDescriptionRange",
+                  "id": 4
+                },
+                "hidUsage": {
+                  "type": "BehaviorParameterHidUsage",
+                  "id": 5
+                },
+                "layerId": {
+                  "type": "BehaviorParameterLayerId",
+                  "id": 6
+                }
+              }
+            },
+            "BehaviorBinding": {
+              "fields": {
+                "behaviorId": {
+                  "type": "sint32",
+                  "id": 1
+                },
+                "param1": {
+                  "type": "uint32",
+                  "id": 2
+                },
+                "param2": {
+                  "type": "uint32",
+                  "id": 3
+                }
+              }
+            },
+            "Layer": {
+              "fields": {
+                "id": {
+                  "type": "uint32",
+                  "id": 1
+                },
+                "name": {
+                  "type": "string",
+                  "id": 2
+                },
+                "bindings": {
+                  "rule": "repeated",
+                  "type": "BehaviorBinding",
+                  "id": 3
+                }
+              }
+            },
+            "EditedBinding": {
+              "fields": {
+                "position": {
+                  "type": "uint32",
+                  "id": 1
+                },
+                "binding": {
+                  "type": "BehaviorBinding",
+                  "id": 2
+                }
+              }
+            },
+            "EditedLayer": {
+              "fields": {
+                "id": {
+                  "type": "uint32",
+                  "id": 1
+                },
+                "bindings": {
+                  "rule": "repeated",
+                  "type": "EditedBinding",
+                  "id": 2
+                }
+              }
+            },
+            "PendingLayer": {
+              "fields": {
+                "id": {
+                  "type": "uint32",
+                  "id": 1
+                },
+                "positions": {
+                  "rule": "repeated",
+                  "type": "uint32",
+                  "id": 2
+                }
+              }
+            },
+            "PendingResponse": {
+              "fields": {
+                "layers": {
+                  "rule": "repeated",
+                  "type": "PendingLayer",
+                  "id": 1
+                }
+              }
+            },
+            "LayoutDetailsMode": {
+              "values": {
+                "LAYOUT_DETAILS_NONE": 0,
+                "LAYOUT_DETAILS_ALL": 1
+              }
+            },
+            "GetPhysicalLayoutsRequest": {
+              "fields": {
+                "details": {
+                  "type": "LayoutDetailsMode",
+                  "id": 1
+                }
+              }
+            },
+            "GetPhysicalLayoutRequest": {
+              "fields": {
+                "layoutIndex": {
+                  "type": "uint32",
+                  "id": 1
+                }
+              }
+            },
+            "PhysicalLayoutsResponse": {
+              "fields": {
+                "activeLayoutIndex": {
+                  "type": "uint32",
+                  "id": 1
+                },
+                "layouts": {
+                  "rule": "repeated",
+                  "type": "PhysicalLayoutSummary",
+                  "id": 2
+                }
+              }
+            },
+            "PhysicalLayoutResponse": {
+              "fields": {
+                "index": {
+                  "type": "uint32",
+                  "id": 1
+                },
+                "layout": {
+                  "type": "PhysicalLayoutSummary",
+                  "id": 2
+                }
+              }
+            },
+            "PhysicalLayoutSummary": {
+              "fields": {
+                "name": {
+                  "type": "string",
+                  "id": 1
+                },
+                "fp": {
+                  "type": "uint32",
+                  "id": 2
+                },
+                "keys": {
+                  "rule": "repeated",
+                  "type": "KeyPhysicalAttrs",
+                  "id": 3
+                },
+                "defaultWidth": {
+                  "type": "sint32",
+                  "id": 4
+                },
+                "defaultHeight": {
+                  "type": "sint32",
+                  "id": 5
+                }
+              }
+            },
+            "KeyPhysicalAttrs": {
+              "fields": {
+                "width": {
+                  "type": "sint32",
+                  "id": 1
+                },
+                "height": {
+                  "type": "sint32",
+                  "id": 2
+                },
+                "x": {
+                  "type": "sint32",
+                  "id": 3
+                },
+                "y": {
+                  "type": "sint32",
+                  "id": 4
+                },
+                "r": {
+                  "type": "sint32",
+                  "id": 5
+                },
+                "rx": {
+                  "type": "sint32",
+                  "id": 6
+                },
+                "ry": {
+                  "type": "sint32",
+                  "id": 7
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

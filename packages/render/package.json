@@ -1,0 +1,19 @@
+{
+  "name": "@4mplelab/keebline-render",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Keebline renderer: draw keymaps as SVG (keys, combos, glyphs, display rules).",
+  "exports": {
+    "./key-svg": "./key-svg.mjs",
+    "./combo-svg": "./combo-svg.mjs",
+    "./display-model": "./display-model.mjs",
+    "./glyphs": "./glyphs.mjs",
+    "./default-display-rules": "./default-display-rules.mjs",
+    "./chrome-colors": "./chrome-colors.mjs"
+  },
+  "dependencies": {
+    "@4mplelab/keebline": "0.1.0",
+    "@4mplelab/keebline-zmk": "0.1.0",
+    "@mdi/js": "7.4.47"
+  }
+}

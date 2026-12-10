@@ -1,0 +1,325 @@
+{
+  "nested": {
+    "zmk": {
+      "nested": {
+        "input_stream": {
+          "nested": {
+            "EnableStreamRequest": {
+              "fields": {}
+            },
+            "DisableStreamRequest": {
+              "fields": {}
+            },
+            "SubscribeRequest": {
+              "fields": {
+                "keys": {
+                  "type": "bool",
+                  "id": 1
+                },
+                "layers": {
+                  "type": "bool",
+                  "id": 2
+                }
+              }
+            },
+            "RegisterRequest": {
+              "fields": {
+                "publicKey": {
+                  "type": "bytes",
+                  "id": 1
+                }
+              }
+            },
+            "RevokeRequest": {
+              "fields": {
+                "publicKey": {
+                  "type": "bytes",
+                  "id": 1
+                },
+                "all": {
+                  "type": "bool",
+                  "id": 2
+                }
+              }
+            },
+            "SecurePacket": {
+              "fields": {
+                "sessionId": {
+                  "type": "uint32",
+                  "id": 1
+                },
+                "counter": {
+                  "type": "uint32",
+                  "id": 2
+                },
+                "payload": {
+                  "type": "bytes",
+                  "id": 3
+                }
+              }
+            },
+            "Request": {
+              "oneofs": {
+                "requestType": {
+                  "oneof": [
+                    "enableStream",
+                    "disableStream",
+                    "getCapabilities",
+                    "subscribe",
+                    "getState",
+                    "registerClient",
+                    "revokeClient",
+                    "handshake",
+                    "secure"
+                  ]
+                }
+              },
+              "fields": {
+                "enableStream": {
+                  "type": "EnableStreamRequest",
+                  "id": 1
+                },
+                "disableStream": {
+                  "type": "DisableStreamRequest",
+                  "id": 2
+                },
+                "getCapabilities": {
+                  "type": "bool",
+                  "id": 3
+                },
+                "subscribe": {
+                  "type": "SubscribeRequest",
+                  "id": 4
+                },
+                "getState": {
+                  "type": "bool",
+                  "id": 5
+                },
+                "registerClient": {
+                  "type": "RegisterRequest",
+                  "id": 6
+                },
+                "revokeClient": {
+                  "type": "RevokeRequest",
+                  "id": 7
+                },
+                "handshake": {
+                  "type": "bytes",
+                  "id": 8
+                },
+                "secure": {
+                  "type": "SecurePacket",
+                  "id": 9
+                }
+              }
+            },
+            "ErrorResponse": {
+              "fields": {
+                "message": {
+                  "type": "string",
+                  "id": 1
+                }
+              }
+            },
+            "OkResponse": {
+              "fields": {}
+            },
+            "Capabilities": {
+              "fields": {
+                "version": {
+                  "type": "uint32",
+                  "id": 1
+                },
+                "secureRequired": {
+                  "type": "bool",
+                  "id": 2
+                },
+                "features": {
+                  "type": "uint32",
+                  "id": 3
+                },
+                "maxClients": {
+                  "type": "uint32",
+                  "id": 4
+                },
+                "noiseProtocol": {
+                  "type": "string",
+                  "id": 5
+                }
+              }
+            },
+            "Registration": {
+              "fields": {
+                "devicePublicKey": {
+                  "type": "bytes",
+                  "id": 1
+                }
+              }
+            },
+            "HandshakeResponse": {
+              "fields": {
+                "sessionId": {
+                  "type": "uint32",
+                  "id": 1
+                },
+                "payload": {
+                  "type": "bytes",
+                  "id": 2
+                }
+              }
+            },
+            "State": {
+              "fields": {
+                "activeLayerIds": {
+                  "rule": "repeated",
+                  "type": "uint32",
+                  "id": 1
+                },
+                "defaultLayerId": {
+                  "type": "uint32",
+                  "id": 2
+                },
+                "layerOrder": {
+                  "rule": "repeated",
+                  "type": "uint32",
+                  "id": 3
+                },
+                "pressed": {
+                  "type": "bytes",
+                  "id": 4
+                },
+                "keyCount": {
+                  "type": "uint32",
+                  "id": 5
+                },
+                "sequence": {
+                  "type": "uint32",
+                  "id": 6
+                },
+                "epoch": {
+                  "type": "uint32",
+                  "id": 7
+                }
+              }
+            },
+            "Response": {
+              "oneofs": {
+                "responseType": {
+                  "oneof": [
+                    "error",
+                    "ok",
+                    "capabilities",
+                    "state",
+                    "registration",
+                    "handshake",
+                    "secure"
+                  ]
+                }
+              },
+              "fields": {
+                "error": {
+                  "type": "ErrorResponse",
+                  "id": 1
+                },
+                "ok": {
+                  "type": "OkResponse",
+                  "id": 2
+                },
+                "capabilities": {
+                  "type": "Capabilities",
+                  "id": 3
+                },
+                "state": {
+                  "type": "State",
+                  "id": 4
+                },
+                "registration": {
+                  "type": "Registration",
+                  "id": 5
+                },
+                "handshake": {
+                  "type": "HandshakeResponse",
+                  "id": 6
+                },
+                "secure": {
+                  "type": "SecurePacket",
+                  "id": 7
+                }
+              }
+            },
+            "KeyEventNotification": {
+              "fields": {
+                "position": {
+                  "type": "uint32",
+                  "id": 1
+                },
+                "pressed": {
+                  "type": "bool",
+                  "id": 2
+                },
+                "behaviorId": {
+                  "type": "uint32",
+                  "id": 3
+                },
+                "param1": {
+                  "type": "uint32",
+                  "id": 4
+                },
+                "param2": {
+                  "type": "uint32",
+                  "id": 5
+                }
+              }
+            },
+            "LayerChangeNotification": {
+              "fields": {
+                "layerIndex": {
+                  "type": "uint32",
+                  "id": 1
+                }
+              }
+            },
+            "Notification": {
+              "oneofs": {
+                "notificationType": {
+                  "oneof": [
+                    "keyEvent",
+                    "layerChange",
+                    "state",
+                    "secure"
+                  ]
+                }
+              },
+              "fields": {
+                "keyEvent": {
+                  "type": "KeyEventNotification",
+                  "id": 1
+                },
+                "layerChange": {
+                  "type": "LayerChangeNotification",
+                  "id": 2
+                },
+                "state": {
+                  "type": "State",
+                  "id": 3
+                },
+                "secure": {
+                  "type": "SecurePacket",
+                  "id": 4
+                },
+                "sequence": {
+                  "type": "uint32",
+                  "id": 10
+                },
+                "epoch": {
+                  "type": "uint32",
+                  "id": 11
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

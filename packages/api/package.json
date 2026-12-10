@@ -1,0 +1,13 @@
+{
+  "name": "@4mplelab/keebline",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs"
+    },
+    "./display": "./display.mjs"
+  },
+  "description": "Keebline interface: the firmware-independent contract between apps and keyboards (keys, layers, combos, display labels, batteries)."
+}

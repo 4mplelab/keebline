@@ -1,0 +1,34 @@
+{
+  "name": "@4mplelab/keebline-zmk",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs"
+    },
+    "./browser": "./browser-session.mjs",
+    "./studio-session": {
+      "types": "./studio-session.d.ts",
+      "import": "./studio-session.mjs"
+    },
+    "./drawer-config": "./drawer-config.mjs",
+    "./settings": "./settings.mjs",
+    "./display-config": "./display-config.mjs",
+    "./keycodes.json": "./keycodes.json"
+  },
+  "dependencies": {
+    "@4mplelab/keebline": "0.1.0",
+    "protobufjs": "7.6.6",
+    "yaml": "2.9.1"
+  },
+  "peerDependencies": {
+    "@zmkfirmware/zmk-studio-ts-client": ">=0.0.18"
+  },
+  "peerDependenciesMeta": {
+    "@zmkfirmware/zmk-studio-ts-client": {
+      "optional": true
+    }
+  },
+  "description": "Keebline adapter for ZMK: ZMK Studio, fast-keymap and input-stream, keymap-drawer settings and keycodes."
+}
