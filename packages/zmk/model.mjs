@@ -54,7 +54,7 @@ export function bindingLabel(binding, behaviors) {
   if (alias==='lt' || /layer[ -]?tap/.test(name)) return `L${binding.param1} / ${hidLabel(binding.param2)}`;
   if (['mo','to','tog','sl','df'].includes(alias)) return `${alias.toUpperCase()} ${binding.param1}`;
   // -1: the keyboard has no such behavior (a saved binding the firmware no longer has).
-  if (binding.behaviorId === -1) return '?';
+  if (binding.behaviorId === -1) return '不明';
   const title=detail?.alias || detail?.name || `Behavior ${binding.behaviorId}`;
   return `${title}${binding.param1 || binding.param2 ? ` ${binding.param1}${binding.param2 ? ` / ${binding.param2}` : ''}` : ''}`;
 }
