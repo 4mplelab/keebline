@@ -12,7 +12,10 @@ export function normalizeSnapshot(raw) {
   const layers = raw.layers.map(layer => {
     if (!Number.isInteger(layer.id) || !Array.isArray(layer.bindings) || layer.bindings.length !== keys.length) throw Error('キー配列と物理レイアウトの個数が一致しません');
     return { id: layer.id, name: text(layer.name || `Layer ${layer.id}`), bindings: layer.bindings.map(binding => {
-      if (!binding || ![binding.behaviorId,binding.param1,binding.param2].every(v => Number.isInteger(v) && v >= 0 && v <= 0xffffffff)) throw Error('キー割当の値が不正です');
+      // -1: the keyboard could not find the behavior (DYA fast-keymap: a saved binding whose behavior is not in this
+      // firmware). Shown as an unknown key instead of failing the whole keymap.
+      const u32 = v => Number.isInteger(v) && v >= 0 && v <= 0xffffffff;
+      if (!binding || !(u32(binding.behaviorId) || binding.behaviorId === -1) || !u32(binding.param1) || !u32(binding.param2)) throw Error('キー割当の値が不正です');
       return { behaviorId: binding.behaviorId, param1: binding.param1, param2: binding.param2 };
     }) };
   });
@@ -50,6 +53,8 @@ export function bindingLabel(binding, behaviors) {
   if (alias==='mt' || /mod[ -]?tap/.test(name)) return `${hidLabel(binding.param1)} / ${hidLabel(binding.param2)}`;
   if (alias==='lt' || /layer[ -]?tap/.test(name)) return `L${binding.param1} / ${hidLabel(binding.param2)}`;
   if (['mo','to','tog','sl','df'].includes(alias)) return `${alias.toUpperCase()} ${binding.param1}`;
+  // -1: the keyboard has no such behavior (a saved binding the firmware no longer has).
+  if (binding.behaviorId === -1) return '?';
   const title=detail?.alias || detail?.name || `Behavior ${binding.behaviorId}`;
   return `${title}${binding.param1 || binding.param2 ? ` ${binding.param1}${binding.param2 ? ` / ${binding.param2}` : ''}` : ''}`;
 }

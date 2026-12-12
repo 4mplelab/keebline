@@ -235,6 +235,13 @@ test('a behavior of the keyboard with named values shows the value, the behavior
  const plain=normalizeSnapshot({...raw,behaviors:{9:{name:'Battery Type',alias:'bat_type'}}});
  assert.equal(bindingLegend(plain.layers[0].bindings[0],plain.behaviors).tap,'bat_type 1');
 });
+test('a binding whose behavior the keyboard does not have (-1 from fast-keymap) shows as unknown instead of failing the keymap', async()=>{
+ const {normalizeSnapshot,bindingLegend}=await import('../packages/zmk/model.mjs');
+ const raw=normalizeSnapshot({name:'LisM',keys:[{x:0,y:0,width:100,height:100},{x:100,y:0,width:100,height:100}],layers:[{id:0,name:'Default',bindings:[{behaviorId:3,param1:0x70004,param2:0},{behaviorId:-1,param1:0,param2:0}]}],behaviors:{3:{name:'Key Press',alias:'kp'}}});
+ assert.equal(raw.layers[0].bindings[1].behaviorId,-1);
+ assert.equal(bindingLegend(raw.layers[0].bindings[1],raw.behaviors).tap,'?');
+ assert.throws(()=>normalizeSnapshot({...raw,layers:[{id:0,name:'Default',bindings:[{behaviorId:3,param1:0,param2:0},{behaviorId:-2,param1:0,param2:0}]}]}),/キー割当の値が不正です/);
+});
 test('yieldToOthers: another app answering on the connection closes this session and reports it once',async()=>{
  const f=fixture();let foreign;f.session.onForeign=fn=>{foreign=fn;return()=>{};};
  const source=createZmkSource({open:async()=>f.session,yieldToOthers:true}),events=[];source.subscribe(event=>events.push(event));
