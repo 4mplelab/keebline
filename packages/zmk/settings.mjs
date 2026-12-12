@@ -1,5 +1,5 @@
 /**
- * Clients for the ZMK runtime settings modules (custom Studio subsystems of cormoran's ZMK fork; holdTap is 4mplelab/zmk-feature-runtime-hold-tap, statusLed is 4mplelab/zmk-vfx-status-led).
+ * Clients for the ZMK runtime settings modules (custom Studio subsystems of cormoran's ZMK fork; holdTap is 4mplelab/zmk-feature-runtime-hold-tap, statusLed is 4mplelab/zmk-vfx-status-led, layoutShift is 4mplelab/zmk-feature-endpoint-layout-shift).
  * Each returns null when the firmware does not have that module, so screens can say
  * "この FW では変えられません" instead of failing. Protocols: proto/settings/*.proto (MIT, see licenses/).
  *
@@ -28,6 +28,7 @@ export const SETTINGS_MODULES = {
   battery: {id: 'zmk__battery_history', pkg: 'zmk.battery_history'},
   holdTap: {id: 'keeb__hold_tap', pkg: 'keeb.hold_tap'},
   statusLed: {id: 'keeb__status_led', pkg: 'keeb.status_led'},
+  layoutShift: {id: 'keeb__endpoint_layout_shift', pkg: 'keeb.endpoint_layout_shift'},
   defaultLayer: {id: 'cormoran__default_layer', pkg: 'cormoran.default_layer'},
   osDetection: {id: 'cormoran__os_detection', pkg: 'cormoran.os_detection'},
   watchdog: {id: 'cormoran__watchdog', pkg: 'cormoran.watchdog'},

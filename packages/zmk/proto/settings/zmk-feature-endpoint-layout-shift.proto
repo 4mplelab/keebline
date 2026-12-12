@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package keeb.endpoint_layout_shift;
+
+// A mask's bit i is maps[i] (the layout shift maps of the zmk,endpoint-layout-shift node, by node name:
+// "layout_shift_map_us_to_jis", "layout_shift_map_swap_ctrl_cmd"…). Endpoint indexes are ZMK's
+// (0: none, then USB, then BLE profiles), as in zmk-feature-default-layer.
+
+message GetStateRequest {}
+
+// Saved for the endpoint, and applied at once when it is the selected one.
+message SetEndpointRequest {
+    uint32 endpoint_index = 1;
+    uint32 mask = 2;
+}
+
+// Until the next endpoint switch (not saved).
+message SetCurrentRequest {
+    uint32 mask = 1;
+}
+
+message EndpointState {
+    uint32 index = 1;
+    bool is_usb = 2;
+    uint32 ble_profile_index = 3;
+    uint32 mask = 4;
+}
+
+message State {
+    repeated string maps = 1;
+    repeated EndpointState endpoints = 2;
+    uint32 active_endpoint_index = 3;
+    uint32 current_mask = 4; // what is on now (a toggle key may differ from the saved mask)
+}
+
+message ErrorResponse { string message = 1; }
+
+message Request {
+    oneof request_type {
+        GetStateRequest get_state = 1;
+        SetEndpointRequest set_endpoint = 2;
+        SetCurrentRequest set_current = 3;
+    }
+}
+
+message Response {
+    oneof response_type {
+        ErrorResponse error = 1;
+        State state = 2; // every request answers with the whole state
+    }
+}

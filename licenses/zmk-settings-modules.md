@@ -288,6 +288,10 @@ From 4mplelab/zmk-feature-runtime-hold-tap (proto/keeb/hold_tap/hold_tap.proto),
 
 From 4mplelab/zmk-vfx-status-led (proto/keeb/status_led/status_led.proto), MIT, Copyright (c) 2026 4mple Lab.
 
+## zmk-feature-endpoint-layout-shift
+
+From 4mplelab/zmk-feature-endpoint-layout-shift (proto/keeb/endpoint_layout_shift/endpoint_layout_shift.proto), MIT, Copyright (c) 2026 4mple Lab.
+
 ## zmk-feature-default-layer
 
 From https://github.com/cormoran/zmk-feature-default-layer at ef1f5b6 (proto/cormoran/default-layer/default_layer.proto).

@@ -119,3 +119,19 @@ test('watchdog (zmk-feature-watchdog): list request and incident page', () => {
   assert.equal(n.type, 'peripheralResponse');
   assert.equal(n.value.response.status.stored, 2);
 });
+
+test('endpoint layout shift: per-connection masks and the live mask', () => {
+  const c = codecFor('layoutShift');
+  const Request = root.lookupType('keeb.endpoint_layout_shift.Request');
+  const back = Request.toObject(Request.decode(c.encode({setEndpoint: {endpointIndex: 2, mask: 1}})), {oneofs: true});
+  assert.equal(back.requestType, 'setEndpoint');
+  assert.equal(back.setEndpoint.mask, 1);
+  const Response = root.lookupType('keeb.endpoint_layout_shift.Response');
+  const bytes = Response.encode(Response.fromObject({state: {maps: ['layout_shift_map_us_to_jis', 'layout_shift_map_swap_ctrl_cmd'],
+    endpoints: [{index: 1, isUsb: true, mask: 0}, {index: 2, bleProfileIndex: 0, mask: 1}], activeEndpointIndex: 2, currentMask: 1}})).finish();
+  const r = c.decode(bytes);
+  assert.equal(r.type, 'state');
+  assert.deepEqual(r.value.maps, ['layout_shift_map_us_to_jis', 'layout_shift_map_swap_ctrl_cmd']);
+  assert.equal(r.value.endpoints[1].mask, 1);
+  assert.equal(r.value.currentMask, 1);
+});

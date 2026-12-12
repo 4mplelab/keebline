@@ -32178,6 +32178,1006 @@ export const keeb = $root.keeb = (() => {
 
     const keeb = {};
 
+    keeb.endpoint_layout_shift = (function() {
+
+        const endpoint_layout_shift = {};
+
+        endpoint_layout_shift.GetStateRequest = (function() {
+
+            function GetStateRequest(properties) {
+                if (properties)
+                    for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            GetStateRequest.create = function create(properties) {
+                return new GetStateRequest(properties);
+            };
+
+            GetStateRequest.encode = function encode(message, writer, q) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                return writer;
+            };
+
+            GetStateRequest.decode = function decode(reader, length, error, long) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (long === undefined)
+                    long = 0;
+                if (long > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                let end, message;
+                if (length === undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = new $root.keeb.endpoint_layout_shift.GetStateRequest();
+                while (reader.pos < end) {
+                    let tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    default:
+                        reader.skipType(tag & 7, long);
+                        break;
+                    }
+                }
+                if (length !== undefined) {
+                    if (reader.pos !== end)
+                        throw RangeError("index out of range");
+                    reader.len = length;
+                }
+                return message;
+            };
+
+            GetStateRequest.fromObject = function fromObject(object, long) {
+                if (object instanceof $root.keeb.endpoint_layout_shift.GetStateRequest)
+                    return object;
+                return new $root.keeb.endpoint_layout_shift.GetStateRequest();
+            };
+
+            GetStateRequest.toObject = function toObject() {
+                return {};
+            };
+
+            GetStateRequest.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            return GetStateRequest;
+        })();
+
+        endpoint_layout_shift.SetEndpointRequest = (function() {
+
+            function SetEndpointRequest(properties) {
+                if (properties)
+                    for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            SetEndpointRequest.prototype.endpointIndex = 0;
+            SetEndpointRequest.prototype.mask = 0;
+
+            SetEndpointRequest.create = function create(properties) {
+                return new SetEndpointRequest(properties);
+            };
+
+            SetEndpointRequest.encode = function encode(message, writer, q) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (message.endpointIndex != null && Object.hasOwnProperty.call(message, "endpointIndex"))
+                    writer.uint32(8).uint32(message.endpointIndex);
+                if (message.mask != null && Object.hasOwnProperty.call(message, "mask"))
+                    writer.uint32(16).uint32(message.mask);
+                return writer;
+            };
+
+            SetEndpointRequest.decode = function decode(reader, length, error, long) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (long === undefined)
+                    long = 0;
+                if (long > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                let end, message;
+                if (length === undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = new $root.keeb.endpoint_layout_shift.SetEndpointRequest();
+                while (reader.pos < end) {
+                    let tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            message.endpointIndex = reader.uint32();
+                            break;
+                        }
+                    case 2: {
+                            message.mask = reader.uint32();
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7, long);
+                        break;
+                    }
+                }
+                if (length !== undefined) {
+                    if (reader.pos !== end)
+                        throw RangeError("index out of range");
+                    reader.len = length;
+                }
+                return message;
+            };
+
+            SetEndpointRequest.fromObject = function fromObject(object, long) {
+                if (object instanceof $root.keeb.endpoint_layout_shift.SetEndpointRequest)
+                    return object;
+                if (!$util.isObject(object))
+                    throw TypeError(".keeb.endpoint_layout_shift.SetEndpointRequest: object expected");
+                if (long === undefined)
+                    long = 0;
+                if (long > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                let message = new $root.keeb.endpoint_layout_shift.SetEndpointRequest();
+                if (object.endpointIndex != null)
+                    message.endpointIndex = object.endpointIndex >>> 0;
+                if (object.mask != null)
+                    message.mask = object.mask >>> 0;
+                return message;
+            };
+
+            SetEndpointRequest.toObject = function toObject(message, options, q) {
+                if (!options)
+                    options = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                let object = {};
+                if (options.defaults) {
+                    object.endpointIndex = 0;
+                    object.mask = 0;
+                }
+                if (message.endpointIndex != null && Object.hasOwnProperty.call(message, "endpointIndex"))
+                    object.endpointIndex = message.endpointIndex;
+                if (message.mask != null && Object.hasOwnProperty.call(message, "mask"))
+                    object.mask = message.mask;
+                return object;
+            };
+
+            SetEndpointRequest.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            return SetEndpointRequest;
+        })();
+
+        endpoint_layout_shift.SetCurrentRequest = (function() {
+
+            function SetCurrentRequest(properties) {
+                if (properties)
+                    for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            SetCurrentRequest.prototype.mask = 0;
+
+            SetCurrentRequest.create = function create(properties) {
+                return new SetCurrentRequest(properties);
+            };
+
+            SetCurrentRequest.encode = function encode(message, writer, q) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (message.mask != null && Object.hasOwnProperty.call(message, "mask"))
+                    writer.uint32(8).uint32(message.mask);
+                return writer;
+            };
+
+            SetCurrentRequest.decode = function decode(reader, length, error, long) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (long === undefined)
+                    long = 0;
+                if (long > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                let end, message;
+                if (length === undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = new $root.keeb.endpoint_layout_shift.SetCurrentRequest();
+                while (reader.pos < end) {
+                    let tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            message.mask = reader.uint32();
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7, long);
+                        break;
+                    }
+                }
+                if (length !== undefined) {
+                    if (reader.pos !== end)
+                        throw RangeError("index out of range");
+                    reader.len = length;
+                }
+                return message;
+            };
+
+            SetCurrentRequest.fromObject = function fromObject(object, long) {
+                if (object instanceof $root.keeb.endpoint_layout_shift.SetCurrentRequest)
+                    return object;
+                if (!$util.isObject(object))
+                    throw TypeError(".keeb.endpoint_layout_shift.SetCurrentRequest: object expected");
+                if (long === undefined)
+                    long = 0;
+                if (long > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                let message = new $root.keeb.endpoint_layout_shift.SetCurrentRequest();
+                if (object.mask != null)
+                    message.mask = object.mask >>> 0;
+                return message;
+            };
+
+            SetCurrentRequest.toObject = function toObject(message, options, q) {
+                if (!options)
+                    options = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                let object = {};
+                if (options.defaults)
+                    object.mask = 0;
+                if (message.mask != null && Object.hasOwnProperty.call(message, "mask"))
+                    object.mask = message.mask;
+                return object;
+            };
+
+            SetCurrentRequest.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            return SetCurrentRequest;
+        })();
+
+        endpoint_layout_shift.EndpointState = (function() {
+
+            function EndpointState(properties) {
+                if (properties)
+                    for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            EndpointState.prototype.index = 0;
+            EndpointState.prototype.isUsb = false;
+            EndpointState.prototype.bleProfileIndex = 0;
+            EndpointState.prototype.mask = 0;
+
+            EndpointState.create = function create(properties) {
+                return new EndpointState(properties);
+            };
+
+            EndpointState.encode = function encode(message, writer, q) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (message.index != null && Object.hasOwnProperty.call(message, "index"))
+                    writer.uint32(8).uint32(message.index);
+                if (message.isUsb != null && Object.hasOwnProperty.call(message, "isUsb"))
+                    writer.uint32(16).bool(message.isUsb);
+                if (message.bleProfileIndex != null && Object.hasOwnProperty.call(message, "bleProfileIndex"))
+                    writer.uint32(24).uint32(message.bleProfileIndex);
+                if (message.mask != null && Object.hasOwnProperty.call(message, "mask"))
+                    writer.uint32(32).uint32(message.mask);
+                return writer;
+            };
+
+            EndpointState.decode = function decode(reader, length, error, long) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (long === undefined)
+                    long = 0;
+                if (long > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                let end, message;
+                if (length === undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = new $root.keeb.endpoint_layout_shift.EndpointState();
+                while (reader.pos < end) {
+                    let tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            message.index = reader.uint32();
+                            break;
+                        }
+                    case 2: {
+                            message.isUsb = reader.bool();
+                            break;
+                        }
+                    case 3: {
+                            message.bleProfileIndex = reader.uint32();
+                            break;
+                        }
+                    case 4: {
+                            message.mask = reader.uint32();
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7, long);
+                        break;
+                    }
+                }
+                if (length !== undefined) {
+                    if (reader.pos !== end)
+                        throw RangeError("index out of range");
+                    reader.len = length;
+                }
+                return message;
+            };
+
+            EndpointState.fromObject = function fromObject(object, long) {
+                if (object instanceof $root.keeb.endpoint_layout_shift.EndpointState)
+                    return object;
+                if (!$util.isObject(object))
+                    throw TypeError(".keeb.endpoint_layout_shift.EndpointState: object expected");
+                if (long === undefined)
+                    long = 0;
+                if (long > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                let message = new $root.keeb.endpoint_layout_shift.EndpointState();
+                if (object.index != null)
+                    message.index = object.index >>> 0;
+                if (object.isUsb != null)
+                    message.isUsb = Boolean(object.isUsb);
+                if (object.bleProfileIndex != null)
+                    message.bleProfileIndex = object.bleProfileIndex >>> 0;
+                if (object.mask != null)
+                    message.mask = object.mask >>> 0;
+                return message;
+            };
+
+            EndpointState.toObject = function toObject(message, options, q) {
+                if (!options)
+                    options = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                let object = {};
+                if (options.defaults) {
+                    object.index = 0;
+                    object.isUsb = false;
+                    object.bleProfileIndex = 0;
+                    object.mask = 0;
+                }
+                if (message.index != null && Object.hasOwnProperty.call(message, "index"))
+                    object.index = message.index;
+                if (message.isUsb != null && Object.hasOwnProperty.call(message, "isUsb"))
+                    object.isUsb = message.isUsb;
+                if (message.bleProfileIndex != null && Object.hasOwnProperty.call(message, "bleProfileIndex"))
+                    object.bleProfileIndex = message.bleProfileIndex;
+                if (message.mask != null && Object.hasOwnProperty.call(message, "mask"))
+                    object.mask = message.mask;
+                return object;
+            };
+
+            EndpointState.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            return EndpointState;
+        })();
+
+        endpoint_layout_shift.State = (function() {
+
+            function State(properties) {
+                this.maps = [];
+                this.endpoints = [];
+                if (properties)
+                    for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            State.prototype.maps = $util.emptyArray;
+            State.prototype.endpoints = $util.emptyArray;
+            State.prototype.activeEndpointIndex = 0;
+            State.prototype.currentMask = 0;
+
+            State.create = function create(properties) {
+                return new State(properties);
+            };
+
+            State.encode = function encode(message, writer, q) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (message.maps != null && message.maps.length)
+                    for (let i = 0; i < message.maps.length; ++i)
+                        writer.uint32(10).string(message.maps[i]);
+                if (message.endpoints != null && message.endpoints.length)
+                    for (let i = 0; i < message.endpoints.length; ++i)
+                        $root.keeb.endpoint_layout_shift.EndpointState.encode(message.endpoints[i], writer.uint32(18).fork(), q + 1).ldelim();
+                if (message.activeEndpointIndex != null && Object.hasOwnProperty.call(message, "activeEndpointIndex"))
+                    writer.uint32(24).uint32(message.activeEndpointIndex);
+                if (message.currentMask != null && Object.hasOwnProperty.call(message, "currentMask"))
+                    writer.uint32(32).uint32(message.currentMask);
+                return writer;
+            };
+
+            State.decode = function decode(reader, length, error, long) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (long === undefined)
+                    long = 0;
+                if (long > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                let end, message;
+                if (length === undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = new $root.keeb.endpoint_layout_shift.State();
+                while (reader.pos < end) {
+                    let tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            if (!(message.maps && message.maps.length))
+                                message.maps = [];
+                            message.maps.push(reader.string());
+                            break;
+                        }
+                    case 2: {
+                            if (!(message.endpoints && message.endpoints.length))
+                                message.endpoints = [];
+                            message.endpoints.push($root.keeb.endpoint_layout_shift.EndpointState.decode(reader, reader.uint32(), undefined, long + 1));
+                            break;
+                        }
+                    case 3: {
+                            message.activeEndpointIndex = reader.uint32();
+                            break;
+                        }
+                    case 4: {
+                            message.currentMask = reader.uint32();
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7, long);
+                        break;
+                    }
+                }
+                if (length !== undefined) {
+                    if (reader.pos !== end)
+                        throw RangeError("index out of range");
+                    reader.len = length;
+                }
+                return message;
+            };
+
+            State.fromObject = function fromObject(object, long) {
+                if (object instanceof $root.keeb.endpoint_layout_shift.State)
+                    return object;
+                if (!$util.isObject(object))
+                    throw TypeError(".keeb.endpoint_layout_shift.State: object expected");
+                if (long === undefined)
+                    long = 0;
+                if (long > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                let message = new $root.keeb.endpoint_layout_shift.State();
+                if (object.maps) {
+                    if (!Array.isArray(object.maps))
+                        throw TypeError(".keeb.endpoint_layout_shift.State.maps: array expected");
+                    message.maps = [];
+                    for (let i = 0; i < object.maps.length; ++i)
+                        message.maps[i] = String(object.maps[i]);
+                }
+                if (object.endpoints) {
+                    if (!Array.isArray(object.endpoints))
+                        throw TypeError(".keeb.endpoint_layout_shift.State.endpoints: array expected");
+                    message.endpoints = [];
+                    for (let i = 0; i < object.endpoints.length; ++i) {
+                        if (!$util.isObject(object.endpoints[i]))
+                            throw TypeError(".keeb.endpoint_layout_shift.State.endpoints: object expected");
+                        message.endpoints[i] = $root.keeb.endpoint_layout_shift.EndpointState.fromObject(object.endpoints[i], long + 1);
+                    }
+                }
+                if (object.activeEndpointIndex != null)
+                    message.activeEndpointIndex = object.activeEndpointIndex >>> 0;
+                if (object.currentMask != null)
+                    message.currentMask = object.currentMask >>> 0;
+                return message;
+            };
+
+            State.toObject = function toObject(message, options, q) {
+                if (!options)
+                    options = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                let object = {};
+                if (options.arrays || options.defaults) {
+                    object.maps = [];
+                    object.endpoints = [];
+                }
+                if (options.defaults) {
+                    object.activeEndpointIndex = 0;
+                    object.currentMask = 0;
+                }
+                if (message.maps && message.maps.length) {
+                    object.maps = [];
+                    for (let j = 0; j < message.maps.length; ++j)
+                        object.maps[j] = message.maps[j];
+                }
+                if (message.endpoints && message.endpoints.length) {
+                    object.endpoints = [];
+                    for (let j = 0; j < message.endpoints.length; ++j)
+                        object.endpoints[j] = $root.keeb.endpoint_layout_shift.EndpointState.toObject(message.endpoints[j], options, q + 1);
+                }
+                if (message.activeEndpointIndex != null && Object.hasOwnProperty.call(message, "activeEndpointIndex"))
+                    object.activeEndpointIndex = message.activeEndpointIndex;
+                if (message.currentMask != null && Object.hasOwnProperty.call(message, "currentMask"))
+                    object.currentMask = message.currentMask;
+                return object;
+            };
+
+            State.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            return State;
+        })();
+
+        endpoint_layout_shift.ErrorResponse = (function() {
+
+            function ErrorResponse(properties) {
+                if (properties)
+                    for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            ErrorResponse.prototype.message = "";
+
+            ErrorResponse.create = function create(properties) {
+                return new ErrorResponse(properties);
+            };
+
+            ErrorResponse.encode = function encode(message, writer, q) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (message.message != null && Object.hasOwnProperty.call(message, "message"))
+                    writer.uint32(10).string(message.message);
+                return writer;
+            };
+
+            ErrorResponse.decode = function decode(reader, length, error, long) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (long === undefined)
+                    long = 0;
+                if (long > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                let end, message;
+                if (length === undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = new $root.keeb.endpoint_layout_shift.ErrorResponse();
+                while (reader.pos < end) {
+                    let tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            message.message = reader.string();
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7, long);
+                        break;
+                    }
+                }
+                if (length !== undefined) {
+                    if (reader.pos !== end)
+                        throw RangeError("index out of range");
+                    reader.len = length;
+                }
+                return message;
+            };
+
+            ErrorResponse.fromObject = function fromObject(object, long) {
+                if (object instanceof $root.keeb.endpoint_layout_shift.ErrorResponse)
+                    return object;
+                if (!$util.isObject(object))
+                    throw TypeError(".keeb.endpoint_layout_shift.ErrorResponse: object expected");
+                if (long === undefined)
+                    long = 0;
+                if (long > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                let message = new $root.keeb.endpoint_layout_shift.ErrorResponse();
+                if (object.message != null)
+                    message.message = String(object.message);
+                return message;
+            };
+
+            ErrorResponse.toObject = function toObject(message, options, q) {
+                if (!options)
+                    options = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                let object = {};
+                if (options.defaults)
+                    object.message = "";
+                if (message.message != null && Object.hasOwnProperty.call(message, "message"))
+                    object.message = message.message;
+                return object;
+            };
+
+            ErrorResponse.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            return ErrorResponse;
+        })();
+
+        endpoint_layout_shift.Request = (function() {
+
+            function Request(properties) {
+                if (properties)
+                    for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            Request.prototype.getState = null;
+            Request.prototype.setEndpoint = null;
+            Request.prototype.setCurrent = null;
+
+            let $oneOfFields;
+
+            Object.defineProperty(Request.prototype, "requestType", {
+                get: $util.oneOfGetter($oneOfFields = ["getState", "setEndpoint", "setCurrent"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            Request.create = function create(properties) {
+                return new Request(properties);
+            };
+
+            Request.encode = function encode(message, writer, q) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (message.getState != null && Object.hasOwnProperty.call(message, "getState"))
+                    $root.keeb.endpoint_layout_shift.GetStateRequest.encode(message.getState, writer.uint32(10).fork(), q + 1).ldelim();
+                if (message.setEndpoint != null && Object.hasOwnProperty.call(message, "setEndpoint"))
+                    $root.keeb.endpoint_layout_shift.SetEndpointRequest.encode(message.setEndpoint, writer.uint32(18).fork(), q + 1).ldelim();
+                if (message.setCurrent != null && Object.hasOwnProperty.call(message, "setCurrent"))
+                    $root.keeb.endpoint_layout_shift.SetCurrentRequest.encode(message.setCurrent, writer.uint32(26).fork(), q + 1).ldelim();
+                return writer;
+            };
+
+            Request.decode = function decode(reader, length, error, long) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (long === undefined)
+                    long = 0;
+                if (long > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                let end, message;
+                if (length === undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = new $root.keeb.endpoint_layout_shift.Request();
+                while (reader.pos < end) {
+                    let tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            message.getState = $root.keeb.endpoint_layout_shift.GetStateRequest.decode(reader, reader.uint32(), undefined, long + 1);
+                            break;
+                        }
+                    case 2: {
+                            message.setEndpoint = $root.keeb.endpoint_layout_shift.SetEndpointRequest.decode(reader, reader.uint32(), undefined, long + 1);
+                            break;
+                        }
+                    case 3: {
+                            message.setCurrent = $root.keeb.endpoint_layout_shift.SetCurrentRequest.decode(reader, reader.uint32(), undefined, long + 1);
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7, long);
+                        break;
+                    }
+                }
+                if (length !== undefined) {
+                    if (reader.pos !== end)
+                        throw RangeError("index out of range");
+                    reader.len = length;
+                }
+                return message;
+            };
+
+            Request.fromObject = function fromObject(object, long) {
+                if (object instanceof $root.keeb.endpoint_layout_shift.Request)
+                    return object;
+                if (!$util.isObject(object))
+                    throw TypeError(".keeb.endpoint_layout_shift.Request: object expected");
+                if (long === undefined)
+                    long = 0;
+                if (long > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                let message = new $root.keeb.endpoint_layout_shift.Request();
+                if (object.getState != null) {
+                    if (!$util.isObject(object.getState))
+                        throw TypeError(".keeb.endpoint_layout_shift.Request.getState: object expected");
+                    message.getState = $root.keeb.endpoint_layout_shift.GetStateRequest.fromObject(object.getState, long + 1);
+                }
+                if (object.setEndpoint != null) {
+                    if (!$util.isObject(object.setEndpoint))
+                        throw TypeError(".keeb.endpoint_layout_shift.Request.setEndpoint: object expected");
+                    message.setEndpoint = $root.keeb.endpoint_layout_shift.SetEndpointRequest.fromObject(object.setEndpoint, long + 1);
+                }
+                if (object.setCurrent != null) {
+                    if (!$util.isObject(object.setCurrent))
+                        throw TypeError(".keeb.endpoint_layout_shift.Request.setCurrent: object expected");
+                    message.setCurrent = $root.keeb.endpoint_layout_shift.SetCurrentRequest.fromObject(object.setCurrent, long + 1);
+                }
+                return message;
+            };
+
+            Request.toObject = function toObject(message, options, q) {
+                if (!options)
+                    options = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                let object = {};
+                if (message.getState != null && Object.hasOwnProperty.call(message, "getState")) {
+                    object.getState = $root.keeb.endpoint_layout_shift.GetStateRequest.toObject(message.getState, options, q + 1);
+                    if (options.oneofs)
+                        object.requestType = "getState";
+                }
+                if (message.setEndpoint != null && Object.hasOwnProperty.call(message, "setEndpoint")) {
+                    object.setEndpoint = $root.keeb.endpoint_layout_shift.SetEndpointRequest.toObject(message.setEndpoint, options, q + 1);
+                    if (options.oneofs)
+                        object.requestType = "setEndpoint";
+                }
+                if (message.setCurrent != null && Object.hasOwnProperty.call(message, "setCurrent")) {
+                    object.setCurrent = $root.keeb.endpoint_layout_shift.SetCurrentRequest.toObject(message.setCurrent, options, q + 1);
+                    if (options.oneofs)
+                        object.requestType = "setCurrent";
+                }
+                return object;
+            };
+
+            Request.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            return Request;
+        })();
+
+        endpoint_layout_shift.Response = (function() {
+
+            function Response(properties) {
+                if (properties)
+                    for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            Response.prototype.error = null;
+            Response.prototype.state = null;
+
+            let $oneOfFields;
+
+            Object.defineProperty(Response.prototype, "responseType", {
+                get: $util.oneOfGetter($oneOfFields = ["error", "state"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            Response.create = function create(properties) {
+                return new Response(properties);
+            };
+
+            Response.encode = function encode(message, writer, q) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (message.error != null && Object.hasOwnProperty.call(message, "error"))
+                    $root.keeb.endpoint_layout_shift.ErrorResponse.encode(message.error, writer.uint32(10).fork(), q + 1).ldelim();
+                if (message.state != null && Object.hasOwnProperty.call(message, "state"))
+                    $root.keeb.endpoint_layout_shift.State.encode(message.state, writer.uint32(18).fork(), q + 1).ldelim();
+                return writer;
+            };
+
+            Response.decode = function decode(reader, length, error, long) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (long === undefined)
+                    long = 0;
+                if (long > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                let end, message;
+                if (length === undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = new $root.keeb.endpoint_layout_shift.Response();
+                while (reader.pos < end) {
+                    let tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            message.error = $root.keeb.endpoint_layout_shift.ErrorResponse.decode(reader, reader.uint32(), undefined, long + 1);
+                            break;
+                        }
+                    case 2: {
+                            message.state = $root.keeb.endpoint_layout_shift.State.decode(reader, reader.uint32(), undefined, long + 1);
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7, long);
+                        break;
+                    }
+                }
+                if (length !== undefined) {
+                    if (reader.pos !== end)
+                        throw RangeError("index out of range");
+                    reader.len = length;
+                }
+                return message;
+            };
+
+            Response.fromObject = function fromObject(object, long) {
+                if (object instanceof $root.keeb.endpoint_layout_shift.Response)
+                    return object;
+                if (!$util.isObject(object))
+                    throw TypeError(".keeb.endpoint_layout_shift.Response: object expected");
+                if (long === undefined)
+                    long = 0;
+                if (long > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                let message = new $root.keeb.endpoint_layout_shift.Response();
+                if (object.error != null) {
+                    if (!$util.isObject(object.error))
+                        throw TypeError(".keeb.endpoint_layout_shift.Response.error: object expected");
+                    message.error = $root.keeb.endpoint_layout_shift.ErrorResponse.fromObject(object.error, long + 1);
+                }
+                if (object.state != null) {
+                    if (!$util.isObject(object.state))
+                        throw TypeError(".keeb.endpoint_layout_shift.Response.state: object expected");
+                    message.state = $root.keeb.endpoint_layout_shift.State.fromObject(object.state, long + 1);
+                }
+                return message;
+            };
+
+            Response.toObject = function toObject(message, options, q) {
+                if (!options)
+                    options = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                let object = {};
+                if (message.error != null && Object.hasOwnProperty.call(message, "error")) {
+                    object.error = $root.keeb.endpoint_layout_shift.ErrorResponse.toObject(message.error, options, q + 1);
+                    if (options.oneofs)
+                        object.responseType = "error";
+                }
+                if (message.state != null && Object.hasOwnProperty.call(message, "state")) {
+                    object.state = $root.keeb.endpoint_layout_shift.State.toObject(message.state, options, q + 1);
+                    if (options.oneofs)
+                        object.responseType = "state";
+                }
+                return object;
+            };
+
+            Response.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            return Response;
+        })();
+
+        return endpoint_layout_shift;
+    })();
+
     keeb.hold_tap = (function() {
 
         const hold_tap = {};
