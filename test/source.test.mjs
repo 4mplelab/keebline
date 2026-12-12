@@ -239,7 +239,7 @@ test('a binding whose behavior the keyboard does not have (-1 from fast-keymap) 
  const {normalizeSnapshot,bindingLegend}=await import('../packages/zmk/model.mjs');
  const raw=normalizeSnapshot({name:'LisM',keys:[{x:0,y:0,width:100,height:100},{x:100,y:0,width:100,height:100}],layers:[{id:0,name:'Default',bindings:[{behaviorId:3,param1:0x70004,param2:0},{behaviorId:-1,param1:0,param2:0}]}],behaviors:{3:{name:'Key Press',alias:'kp'}}});
  assert.equal(raw.layers[0].bindings[1].behaviorId,-1);
- assert.equal(bindingLegend(raw.layers[0].bindings[1],raw.behaviors).tap,'不明');
+ const unknown=bindingLegend(raw.layers[0].bindings[1],raw.behaviors);assert.equal(unknown.tap,'Unknown');assert.equal(unknown.kind,'unknown');
  assert.throws(()=>normalizeSnapshot({...raw,layers:[{id:0,name:'Default',bindings:[{behaviorId:3,param1:0,param2:0},{behaviorId:-2,param1:0,param2:0}]}]}),/キー割当の値が不正です/);
 });
 test('yieldToOthers: another app answering on the connection closes this session and reports it once',async()=>{
