@@ -3,9 +3,10 @@ const source=fs.readFileSync(new URL('../packages/zmk/studio-session.mjs',import
 async function fixture(call,{closeError=false}={}){
  const log=[],abortController=new AbortController();let closed=0;
  const notification_readable=new ReadableStream({start(controller){abortController.signal.addEventListener('abort',()=>controller.close(),{once:true});}});
- // The keyboard: each request written is answered by call() with the same request id (never, if call() never settles).
+ // The keyboard: each request written is answered by call() with the same request id, unless call() gives its own
+ // (never, if call() never settles).
  let answer;const request_response_readable=new ReadableStream({start(controller){answer=controller;abortController.signal.addEventListener('abort',()=>controller.close(),{once:true});}});
- const request_writable=new WritableStream({write(request){void Promise.resolve(call(request)).then(response=>answer.enqueue({...response,requestId:request.requestId}),()=>{});}});
+ const request_writable=new WritableStream({write(request){void Promise.resolve(call(request)).then(response=>answer.enqueue({requestId:request.requestId,...response}),()=>{});}});
  const create=vm.runInNewContext(`${source}\ncreateStudioSession`,{create_rpc_connection:()=>({notification_readable,request_writable,request_response_readable,foreign:value=>answer.enqueue(value)}),Date,Math,Promise,setTimeout:fn=>setImmediate(fn),clearTimeout:clearImmediate});
  const opening=create({label:'Test',abortController,close:async()=>{closed++;if(closeError)throw Error('cleanup failed');},diagnostics:value=>log.push(value)});
  return{opening,log,get closed(){return closed;},foreign:value=>answer.enqueue(value)};
@@ -36,3 +37,15 @@ test('another app\'s response on the same connection is reported and does not an
  assert.deepEqual(r.keymap.getKeymap.layers,[]);assert.equal(foreign,1);assert.ok(f.log.some(e=>e.action==='rpc-foreign'));
  await session.close();
 });
+
+// Official ZMK answers a request for an unknown subsystem (custom.listCustomSubsystems) with RPC_NOT_FOUND and no
+// request id: app/src/studio/rpc.c handle_request returns before it copies the id (issue #4).
+for(const [name,requestId] of [['no request id, as official ZMK sends it',0],['the request\'s own id',undefined]])
+ test(`standard Studio without custom subsystems opens when RPC_NOT_FOUND has ${name}`,async()=>{
+  const f=await fixture(async request=>request.core?{core:{getDeviceInfo:{name:'ZMK'}}}:request.custom?{...(requestId===undefined?{}:{requestId}),meta:{simpleError:2}}:{keymap:{getKeymap:{layers:[]}}});
+  const session=await f.opening;
+  assert.equal(session.find('example'),undefined);assert.equal(f.closed,0);
+  assert.ok(!f.log.some(e=>e.code==='RPC_TIMEOUT'));
+  assert.deepEqual((await session.rpc({keymap:{getKeymap:true}})).keymap.getKeymap.layers,[]);
+  await session.close();
+ });

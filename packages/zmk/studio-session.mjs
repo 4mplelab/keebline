@@ -11,8 +11,12 @@ export async function createStudioSession(transport){
  let wireId=Math.floor(Math.random()*0x7fff0000)>>>0,queue=Promise.resolve();
  const pending=new Map(),responses=connection.request_response_readable.getReader();
  void(async()=>{try{while(true){const {done,value}=await responses.read();if(done)break;
-   const answer=pending.get(value?.requestId);
-   if(answer){pending.delete(value.requestId);answer(value);}
+   // Official ZMK answers a request for a subsystem it does not have (custom.listCustomSubsystems) with RPC_NOT_FOUND
+   // and no request id (app/src/studio/rpc.c handle_request returns before it copies the id). We send one request at a
+   // time, so such an error answers the request that is waiting.
+   let id=value?.requestId;if(!pending.has(id)&&!id&&value?.meta&&pending.size===1)id=pending.keys().next().value;
+   const answer=pending.get(id);
+   if(answer){pending.delete(id);answer(value);}
    else{diagnostic('ほかのアプリへの応答を受信',{level:'warn',action:'rpc-foreign'});for(const listener of foreignListeners)try{listener();}catch{}}
  }}catch{}finally{responses.releaseLock();for(const answer of pending.values())answer(null);pending.clear();}})();
  // One request at a time, as call_rpc did (the firmware answers in order; the readers are simpler).
