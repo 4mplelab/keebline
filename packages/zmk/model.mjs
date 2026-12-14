@@ -53,6 +53,8 @@ export function bindingLabel(binding, behaviors) {
   if (alias==='mt' || /mod[ -]?tap/.test(name)) return `${hidLabel(binding.param1)} / ${hidLabel(binding.param2)}`;
   if (alias==='lt' || /layer[ -]?tap/.test(name)) return `L${binding.param1} / ${hidLabel(binding.param2)}`;
   if (['mo','to','tog','sl','df'].includes(alias)) return `${alias.toUpperCase()} ${binding.param1}`;
+  // &bt's first value is the command (BT_SEL = 3), the second the profile: show them as the keymap writes them.
+  if (alias==='bt') {const command=['BT_CLR','BT_NXT','BT_PRV','BT_SEL','BT_CLR_ALL','BT_DISC'][binding.param1];if(command)return [3,5].includes(binding.param1)?`${command} ${binding.param2}`:command;}
   // -1: the keyboard has no such behavior (a saved binding the firmware no longer has).
   if (binding.behaviorId === -1) return 'Unknown';
   const title=detail?.alias || detail?.name || `Behavior ${binding.behaviorId}`;

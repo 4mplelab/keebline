@@ -32,3 +32,11 @@ test('a keyboard\'s own constant names are for keymap-drawer only and not counte
   assert.deepEqual(r.rules.map(x => x.key), ['zmk:bat_type:1:0']);
   assert.equal(r.warnings.length, 1); // &kp NOT_A_KEY is still reported
 });
+test('&bt shows its command and profile as the keymap writes them, not as numbers',()=>{
+ const bt={3:{alias:'bt'}};
+ assert.equal(bindingLegend({behaviorId:3,param1:3,param2:1},bt).tap,'BT_SEL 1');
+ assert.equal(bindingLegend({behaviorId:3,param1:3,param2:0},bt).tap,'BT_SEL 0');
+ assert.equal(bindingLegend({behaviorId:3,param1:4,param2:0},bt).tap,'BT_CLR_ALL');
+ assert.equal(bindingLegend({behaviorId:3,param1:5,param2:2},bt).tap,'BT_DISC 2');
+ assert.equal(bindingLegend({behaviorId:3,param1:9,param2:0},bt).tap,'bt 9');
+});
