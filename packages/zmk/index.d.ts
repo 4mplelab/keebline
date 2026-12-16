@@ -30,7 +30,7 @@ export interface ZeroShift {
 }
 export function createZeroShift(session:StudioSession):ZeroShift|null;
 /** Runtime settings modules of cormoran's ZMK fork. See settings.mjs. */
-export type SettingsKind='combo'|'macro'|'tapdance'|'pointer'|'encoder'|'activity'|'ble'|'deviceInfo'|'battery'|'holdTap'|'statusLed'|'layoutShift'|'defaultLayer'|'osDetection'|'watchdog';
+export type SettingsKind='combo'|'macro'|'tapdance'|'pointer'|'encoder'|'activity'|'ble'|'deviceInfo'|'battery'|'holdTap'|'statusLed'|'layoutShift'|'defaultLayer'|'osDetection'|'watchdog'|'customSettings';
 export interface SettingsResult { type:string|null; value:any }
 export interface SettingsClient { kind:SettingsKind; call(request:Record<string,unknown>):Promise<SettingsResult>; subscribe(listener:(n:SettingsResult)=>void):()=>void }
 export function settingsClient(session:StudioSession,kind:SettingsKind):SettingsClient|null;

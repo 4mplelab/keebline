@@ -32,6 +32,9 @@ export const SETTINGS_MODULES = {
   defaultLayer: {id: 'cormoran__default_layer', pkg: 'cormoran.default_layer'},
   osDetection: {id: 'cormoran__os_detection', pkg: 'cormoran.os_detection'},
   watchdog: {id: 'cormoran__watchdog', pkg: 'cormoran.watchdog'},
+  // Typed settings of other modules (cormoran/zmk-feature-custom-settings). A setting is addressed by the index of
+  // its owner's custom subsystem (session.find(id).index), its key and its split source (0: this half, 0xFFFFFFFF: all).
+  customSettings: {id: 'cormoran_custom_settings', pkg: 'cormoran.zmk.custom_settings'},
 };
 
 const UNLOCK_REQUIRED = 1;

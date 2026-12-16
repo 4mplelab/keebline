@@ -1752,6 +1752,4639 @@ export const cormoran = $root.cormoran = (() => {
         return rsr;
     })();
 
+    cormoran.zmk = (function() {
+
+        const zmk = {};
+
+        zmk.custom_settings = (function() {
+
+            const custom_settings = {};
+
+            custom_settings.SettingWriteMode = (function() {
+                const valuesById = {}, values = Object.create(valuesById);
+                values[valuesById[0] = "SETTING_WRITE_MODE_MEMORY"] = 0;
+                values[valuesById[1] = "SETTING_WRITE_MODE_PERSIST"] = 1;
+                return values;
+            })();
+
+            custom_settings.SettingConfidentiality = (function() {
+                const valuesById = {}, values = Object.create(valuesById);
+                values[valuesById[0] = "SETTING_CONFIDENTIALITY_DEVICE_PRIVATE"] = 0;
+                values[valuesById[1] = "SETTING_CONFIDENTIALITY_RPC_PERSONAL"] = 1;
+                values[valuesById[2] = "SETTING_CONFIDENTIALITY_RPC_PUBLIC"] = 2;
+                return values;
+            })();
+
+            custom_settings.SettingPermission = (function() {
+                const valuesById = {}, values = Object.create(valuesById);
+                values[valuesById[0] = "SETTING_PERMISSION_UNSECURE"] = 0;
+                values[valuesById[1] = "SETTING_PERMISSION_SECURE"] = 1;
+                return values;
+            })();
+
+            custom_settings.SettingNotificationKind = (function() {
+                const valuesById = {}, values = Object.create(valuesById);
+                values[valuesById[0] = "SETTING_NOTIFICATION_KIND_LIST_ITEM"] = 0;
+                values[valuesById[1] = "SETTING_NOTIFICATION_KIND_VALUE_UPDATED"] = 1;
+                values[valuesById[2] = "SETTING_NOTIFICATION_KIND_SAVED"] = 2;
+                values[valuesById[3] = "SETTING_NOTIFICATION_KIND_DISCARDED"] = 3;
+                values[valuesById[4] = "SETTING_NOTIFICATION_KIND_RESET"] = 4;
+                return values;
+            })();
+
+            custom_settings.SettingBehaviorValue = (function() {
+
+                function SettingBehaviorValue(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                SettingBehaviorValue.prototype.behaviorId = 0;
+                SettingBehaviorValue.prototype.param1 = 0;
+                SettingBehaviorValue.prototype.param2 = 0;
+
+                SettingBehaviorValue.create = function create(properties) {
+                    return new SettingBehaviorValue(properties);
+                };
+
+                SettingBehaviorValue.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.behaviorId != null && Object.hasOwnProperty.call(message, "behaviorId"))
+                        writer.uint32(8).uint32(message.behaviorId);
+                    if (message.param1 != null && Object.hasOwnProperty.call(message, "param1"))
+                        writer.uint32(16).uint32(message.param1);
+                    if (message.param2 != null && Object.hasOwnProperty.call(message, "param2"))
+                        writer.uint32(24).uint32(message.param2);
+                    return writer;
+                };
+
+                SettingBehaviorValue.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.SettingBehaviorValue();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.behaviorId = reader.uint32();
+                                break;
+                            }
+                        case 2: {
+                                message.param1 = reader.uint32();
+                                break;
+                            }
+                        case 3: {
+                                message.param2 = reader.uint32();
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                SettingBehaviorValue.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.SettingBehaviorValue)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.SettingBehaviorValue: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.SettingBehaviorValue();
+                    if (object.behaviorId != null)
+                        message.behaviorId = object.behaviorId >>> 0;
+                    if (object.param1 != null)
+                        message.param1 = object.param1 >>> 0;
+                    if (object.param2 != null)
+                        message.param2 = object.param2 >>> 0;
+                    return message;
+                };
+
+                SettingBehaviorValue.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (options.defaults) {
+                        object.behaviorId = 0;
+                        object.param1 = 0;
+                        object.param2 = 0;
+                    }
+                    if (message.behaviorId != null && Object.hasOwnProperty.call(message, "behaviorId"))
+                        object.behaviorId = message.behaviorId;
+                    if (message.param1 != null && Object.hasOwnProperty.call(message, "param1"))
+                        object.param1 = message.param1;
+                    if (message.param2 != null && Object.hasOwnProperty.call(message, "param2"))
+                        object.param2 = message.param2;
+                    return object;
+                };
+
+                SettingBehaviorValue.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return SettingBehaviorValue;
+            })();
+
+            custom_settings.SettingScalarValue = (function() {
+
+                function SettingScalarValue(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                SettingScalarValue.prototype.bytesValue = null;
+                SettingScalarValue.prototype.int32Value = null;
+                SettingScalarValue.prototype.boolValue = null;
+                SettingScalarValue.prototype.stringValue = null;
+                SettingScalarValue.prototype.behaviorValue = null;
+
+                let $oneOfFields;
+
+                Object.defineProperty(SettingScalarValue.prototype, "valueType", {
+                    get: $util.oneOfGetter($oneOfFields = ["bytesValue", "int32Value", "boolValue", "stringValue", "behaviorValue"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                SettingScalarValue.create = function create(properties) {
+                    return new SettingScalarValue(properties);
+                };
+
+                SettingScalarValue.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.bytesValue != null && Object.hasOwnProperty.call(message, "bytesValue"))
+                        writer.uint32(10).bytes(message.bytesValue);
+                    if (message.int32Value != null && Object.hasOwnProperty.call(message, "int32Value"))
+                        writer.uint32(16).int32(message.int32Value);
+                    if (message.boolValue != null && Object.hasOwnProperty.call(message, "boolValue"))
+                        writer.uint32(24).bool(message.boolValue);
+                    if (message.stringValue != null && Object.hasOwnProperty.call(message, "stringValue"))
+                        writer.uint32(34).string(message.stringValue);
+                    if (message.behaviorValue != null && Object.hasOwnProperty.call(message, "behaviorValue"))
+                        $root.cormoran.zmk.custom_settings.SettingBehaviorValue.encode(message.behaviorValue, writer.uint32(42).fork(), q + 1).ldelim();
+                    return writer;
+                };
+
+                SettingScalarValue.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.SettingScalarValue();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.bytesValue = reader.bytes();
+                                break;
+                            }
+                        case 2: {
+                                message.int32Value = reader.int32();
+                                break;
+                            }
+                        case 3: {
+                                message.boolValue = reader.bool();
+                                break;
+                            }
+                        case 4: {
+                                message.stringValue = reader.string();
+                                break;
+                            }
+                        case 5: {
+                                message.behaviorValue = $root.cormoran.zmk.custom_settings.SettingBehaviorValue.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                SettingScalarValue.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.SettingScalarValue)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.SettingScalarValue: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.SettingScalarValue();
+                    if (object.bytesValue != null)
+                        if (typeof object.bytesValue === "string")
+                            $util.base64.decode(object.bytesValue, message.bytesValue = $util.newBuffer($util.base64.length(object.bytesValue)), 0);
+                        else if (object.bytesValue.length >= 0)
+                            message.bytesValue = object.bytesValue;
+                    if (object.int32Value != null)
+                        message.int32Value = object.int32Value | 0;
+                    if (object.boolValue != null)
+                        message.boolValue = Boolean(object.boolValue);
+                    if (object.stringValue != null)
+                        message.stringValue = String(object.stringValue);
+                    if (object.behaviorValue != null) {
+                        if (!$util.isObject(object.behaviorValue))
+                            throw TypeError(".cormoran.zmk.custom_settings.SettingScalarValue.behaviorValue: object expected");
+                        message.behaviorValue = $root.cormoran.zmk.custom_settings.SettingBehaviorValue.fromObject(object.behaviorValue, long + 1);
+                    }
+                    return message;
+                };
+
+                SettingScalarValue.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (message.bytesValue != null && Object.hasOwnProperty.call(message, "bytesValue")) {
+                        object.bytesValue = options.bytes === String ? $util.base64.encode(message.bytesValue, 0, message.bytesValue.length) : options.bytes === Array ? Array.prototype.slice.call(message.bytesValue) : message.bytesValue;
+                        if (options.oneofs)
+                            object.valueType = "bytesValue";
+                    }
+                    if (message.int32Value != null && Object.hasOwnProperty.call(message, "int32Value")) {
+                        object.int32Value = message.int32Value;
+                        if (options.oneofs)
+                            object.valueType = "int32Value";
+                    }
+                    if (message.boolValue != null && Object.hasOwnProperty.call(message, "boolValue")) {
+                        object.boolValue = message.boolValue;
+                        if (options.oneofs)
+                            object.valueType = "boolValue";
+                    }
+                    if (message.stringValue != null && Object.hasOwnProperty.call(message, "stringValue")) {
+                        object.stringValue = message.stringValue;
+                        if (options.oneofs)
+                            object.valueType = "stringValue";
+                    }
+                    if (message.behaviorValue != null && Object.hasOwnProperty.call(message, "behaviorValue")) {
+                        object.behaviorValue = $root.cormoran.zmk.custom_settings.SettingBehaviorValue.toObject(message.behaviorValue, options, q + 1);
+                        if (options.oneofs)
+                            object.valueType = "behaviorValue";
+                    }
+                    return object;
+                };
+
+                SettingScalarValue.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return SettingScalarValue;
+            })();
+
+            custom_settings.SettingArrayValue = (function() {
+
+                function SettingArrayValue(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                SettingArrayValue.prototype.index = 0;
+                SettingArrayValue.prototype.size = 0;
+                SettingArrayValue.prototype.value = null;
+
+                SettingArrayValue.create = function create(properties) {
+                    return new SettingArrayValue(properties);
+                };
+
+                SettingArrayValue.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.index != null && Object.hasOwnProperty.call(message, "index"))
+                        writer.uint32(8).uint32(message.index);
+                    if (message.size != null && Object.hasOwnProperty.call(message, "size"))
+                        writer.uint32(16).uint32(message.size);
+                    if (message.value != null && Object.hasOwnProperty.call(message, "value"))
+                        $root.cormoran.zmk.custom_settings.SettingScalarValue.encode(message.value, writer.uint32(26).fork(), q + 1).ldelim();
+                    return writer;
+                };
+
+                SettingArrayValue.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.SettingArrayValue();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.index = reader.uint32();
+                                break;
+                            }
+                        case 2: {
+                                message.size = reader.uint32();
+                                break;
+                            }
+                        case 3: {
+                                message.value = $root.cormoran.zmk.custom_settings.SettingScalarValue.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                SettingArrayValue.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.SettingArrayValue)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.SettingArrayValue: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.SettingArrayValue();
+                    if (object.index != null)
+                        message.index = object.index >>> 0;
+                    if (object.size != null)
+                        message.size = object.size >>> 0;
+                    if (object.value != null) {
+                        if (!$util.isObject(object.value))
+                            throw TypeError(".cormoran.zmk.custom_settings.SettingArrayValue.value: object expected");
+                        message.value = $root.cormoran.zmk.custom_settings.SettingScalarValue.fromObject(object.value, long + 1);
+                    }
+                    return message;
+                };
+
+                SettingArrayValue.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (options.defaults) {
+                        object.index = 0;
+                        object.size = 0;
+                        object.value = null;
+                    }
+                    if (message.index != null && Object.hasOwnProperty.call(message, "index"))
+                        object.index = message.index;
+                    if (message.size != null && Object.hasOwnProperty.call(message, "size"))
+                        object.size = message.size;
+                    if (message.value != null && Object.hasOwnProperty.call(message, "value"))
+                        object.value = $root.cormoran.zmk.custom_settings.SettingScalarValue.toObject(message.value, options, q + 1);
+                    return object;
+                };
+
+                SettingArrayValue.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return SettingArrayValue;
+            })();
+
+            custom_settings.SettingValue = (function() {
+
+                function SettingValue(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                SettingValue.prototype.bytesValue = null;
+                SettingValue.prototype.int32Value = null;
+                SettingValue.prototype.boolValue = null;
+                SettingValue.prototype.stringValue = null;
+                SettingValue.prototype.arrayValue = null;
+                SettingValue.prototype.behaviorValue = null;
+
+                let $oneOfFields;
+
+                Object.defineProperty(SettingValue.prototype, "valueType", {
+                    get: $util.oneOfGetter($oneOfFields = ["bytesValue", "int32Value", "boolValue", "stringValue", "arrayValue", "behaviorValue"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                SettingValue.create = function create(properties) {
+                    return new SettingValue(properties);
+                };
+
+                SettingValue.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.bytesValue != null && Object.hasOwnProperty.call(message, "bytesValue"))
+                        writer.uint32(10).bytes(message.bytesValue);
+                    if (message.int32Value != null && Object.hasOwnProperty.call(message, "int32Value"))
+                        writer.uint32(16).int32(message.int32Value);
+                    if (message.boolValue != null && Object.hasOwnProperty.call(message, "boolValue"))
+                        writer.uint32(24).bool(message.boolValue);
+                    if (message.stringValue != null && Object.hasOwnProperty.call(message, "stringValue"))
+                        writer.uint32(34).string(message.stringValue);
+                    if (message.arrayValue != null && Object.hasOwnProperty.call(message, "arrayValue"))
+                        $root.cormoran.zmk.custom_settings.SettingArrayValue.encode(message.arrayValue, writer.uint32(42).fork(), q + 1).ldelim();
+                    if (message.behaviorValue != null && Object.hasOwnProperty.call(message, "behaviorValue"))
+                        $root.cormoran.zmk.custom_settings.SettingBehaviorValue.encode(message.behaviorValue, writer.uint32(50).fork(), q + 1).ldelim();
+                    return writer;
+                };
+
+                SettingValue.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.SettingValue();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.bytesValue = reader.bytes();
+                                break;
+                            }
+                        case 2: {
+                                message.int32Value = reader.int32();
+                                break;
+                            }
+                        case 3: {
+                                message.boolValue = reader.bool();
+                                break;
+                            }
+                        case 4: {
+                                message.stringValue = reader.string();
+                                break;
+                            }
+                        case 5: {
+                                message.arrayValue = $root.cormoran.zmk.custom_settings.SettingArrayValue.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 6: {
+                                message.behaviorValue = $root.cormoran.zmk.custom_settings.SettingBehaviorValue.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                SettingValue.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.SettingValue)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.SettingValue: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.SettingValue();
+                    if (object.bytesValue != null)
+                        if (typeof object.bytesValue === "string")
+                            $util.base64.decode(object.bytesValue, message.bytesValue = $util.newBuffer($util.base64.length(object.bytesValue)), 0);
+                        else if (object.bytesValue.length >= 0)
+                            message.bytesValue = object.bytesValue;
+                    if (object.int32Value != null)
+                        message.int32Value = object.int32Value | 0;
+                    if (object.boolValue != null)
+                        message.boolValue = Boolean(object.boolValue);
+                    if (object.stringValue != null)
+                        message.stringValue = String(object.stringValue);
+                    if (object.arrayValue != null) {
+                        if (!$util.isObject(object.arrayValue))
+                            throw TypeError(".cormoran.zmk.custom_settings.SettingValue.arrayValue: object expected");
+                        message.arrayValue = $root.cormoran.zmk.custom_settings.SettingArrayValue.fromObject(object.arrayValue, long + 1);
+                    }
+                    if (object.behaviorValue != null) {
+                        if (!$util.isObject(object.behaviorValue))
+                            throw TypeError(".cormoran.zmk.custom_settings.SettingValue.behaviorValue: object expected");
+                        message.behaviorValue = $root.cormoran.zmk.custom_settings.SettingBehaviorValue.fromObject(object.behaviorValue, long + 1);
+                    }
+                    return message;
+                };
+
+                SettingValue.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (message.bytesValue != null && Object.hasOwnProperty.call(message, "bytesValue")) {
+                        object.bytesValue = options.bytes === String ? $util.base64.encode(message.bytesValue, 0, message.bytesValue.length) : options.bytes === Array ? Array.prototype.slice.call(message.bytesValue) : message.bytesValue;
+                        if (options.oneofs)
+                            object.valueType = "bytesValue";
+                    }
+                    if (message.int32Value != null && Object.hasOwnProperty.call(message, "int32Value")) {
+                        object.int32Value = message.int32Value;
+                        if (options.oneofs)
+                            object.valueType = "int32Value";
+                    }
+                    if (message.boolValue != null && Object.hasOwnProperty.call(message, "boolValue")) {
+                        object.boolValue = message.boolValue;
+                        if (options.oneofs)
+                            object.valueType = "boolValue";
+                    }
+                    if (message.stringValue != null && Object.hasOwnProperty.call(message, "stringValue")) {
+                        object.stringValue = message.stringValue;
+                        if (options.oneofs)
+                            object.valueType = "stringValue";
+                    }
+                    if (message.arrayValue != null && Object.hasOwnProperty.call(message, "arrayValue")) {
+                        object.arrayValue = $root.cormoran.zmk.custom_settings.SettingArrayValue.toObject(message.arrayValue, options, q + 1);
+                        if (options.oneofs)
+                            object.valueType = "arrayValue";
+                    }
+                    if (message.behaviorValue != null && Object.hasOwnProperty.call(message, "behaviorValue")) {
+                        object.behaviorValue = $root.cormoran.zmk.custom_settings.SettingBehaviorValue.toObject(message.behaviorValue, options, q + 1);
+                        if (options.oneofs)
+                            object.valueType = "behaviorValue";
+                    }
+                    return object;
+                };
+
+                SettingValue.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return SettingValue;
+            })();
+
+            custom_settings.SettingConstraintRange = (function() {
+
+                function SettingConstraintRange(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                SettingConstraintRange.prototype.min = null;
+                SettingConstraintRange.prototype.max = null;
+
+                SettingConstraintRange.create = function create(properties) {
+                    return new SettingConstraintRange(properties);
+                };
+
+                SettingConstraintRange.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.min != null && Object.hasOwnProperty.call(message, "min"))
+                        $root.cormoran.zmk.custom_settings.SettingScalarValue.encode(message.min, writer.uint32(10).fork(), q + 1).ldelim();
+                    if (message.max != null && Object.hasOwnProperty.call(message, "max"))
+                        $root.cormoran.zmk.custom_settings.SettingScalarValue.encode(message.max, writer.uint32(18).fork(), q + 1).ldelim();
+                    return writer;
+                };
+
+                SettingConstraintRange.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.SettingConstraintRange();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.min = $root.cormoran.zmk.custom_settings.SettingScalarValue.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 2: {
+                                message.max = $root.cormoran.zmk.custom_settings.SettingScalarValue.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                SettingConstraintRange.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.SettingConstraintRange)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.SettingConstraintRange: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.SettingConstraintRange();
+                    if (object.min != null) {
+                        if (!$util.isObject(object.min))
+                            throw TypeError(".cormoran.zmk.custom_settings.SettingConstraintRange.min: object expected");
+                        message.min = $root.cormoran.zmk.custom_settings.SettingScalarValue.fromObject(object.min, long + 1);
+                    }
+                    if (object.max != null) {
+                        if (!$util.isObject(object.max))
+                            throw TypeError(".cormoran.zmk.custom_settings.SettingConstraintRange.max: object expected");
+                        message.max = $root.cormoran.zmk.custom_settings.SettingScalarValue.fromObject(object.max, long + 1);
+                    }
+                    return message;
+                };
+
+                SettingConstraintRange.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (options.defaults) {
+                        object.min = null;
+                        object.max = null;
+                    }
+                    if (message.min != null && Object.hasOwnProperty.call(message, "min"))
+                        object.min = $root.cormoran.zmk.custom_settings.SettingScalarValue.toObject(message.min, options, q + 1);
+                    if (message.max != null && Object.hasOwnProperty.call(message, "max"))
+                        object.max = $root.cormoran.zmk.custom_settings.SettingScalarValue.toObject(message.max, options, q + 1);
+                    return object;
+                };
+
+                SettingConstraintRange.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return SettingConstraintRange;
+            })();
+
+            custom_settings.SettingConstraintOptions = (function() {
+
+                function SettingConstraintOptions(properties) {
+                    this.values = [];
+                    this.labels = [];
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                SettingConstraintOptions.prototype.values = $util.emptyArray;
+                SettingConstraintOptions.prototype.labels = $util.emptyArray;
+
+                SettingConstraintOptions.create = function create(properties) {
+                    return new SettingConstraintOptions(properties);
+                };
+
+                SettingConstraintOptions.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.values != null && message.values.length)
+                        for (let i = 0; i < message.values.length; ++i)
+                            $root.cormoran.zmk.custom_settings.SettingScalarValue.encode(message.values[i], writer.uint32(10).fork(), q + 1).ldelim();
+                    if (message.labels != null && message.labels.length)
+                        for (let i = 0; i < message.labels.length; ++i)
+                            writer.uint32(18).string(message.labels[i]);
+                    return writer;
+                };
+
+                SettingConstraintOptions.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.SettingConstraintOptions();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                if (!(message.values && message.values.length))
+                                    message.values = [];
+                                message.values.push($root.cormoran.zmk.custom_settings.SettingScalarValue.decode(reader, reader.uint32(), undefined, long + 1));
+                                break;
+                            }
+                        case 2: {
+                                if (!(message.labels && message.labels.length))
+                                    message.labels = [];
+                                message.labels.push(reader.string());
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                SettingConstraintOptions.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.SettingConstraintOptions)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.SettingConstraintOptions: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.SettingConstraintOptions();
+                    if (object.values) {
+                        if (!Array.isArray(object.values))
+                            throw TypeError(".cormoran.zmk.custom_settings.SettingConstraintOptions.values: array expected");
+                        message.values = [];
+                        for (let i = 0; i < object.values.length; ++i) {
+                            if (!$util.isObject(object.values[i]))
+                                throw TypeError(".cormoran.zmk.custom_settings.SettingConstraintOptions.values: object expected");
+                            message.values[i] = $root.cormoran.zmk.custom_settings.SettingScalarValue.fromObject(object.values[i], long + 1);
+                        }
+                    }
+                    if (object.labels) {
+                        if (!Array.isArray(object.labels))
+                            throw TypeError(".cormoran.zmk.custom_settings.SettingConstraintOptions.labels: array expected");
+                        message.labels = [];
+                        for (let i = 0; i < object.labels.length; ++i)
+                            message.labels[i] = String(object.labels[i]);
+                    }
+                    return message;
+                };
+
+                SettingConstraintOptions.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (options.arrays || options.defaults) {
+                        object.values = [];
+                        object.labels = [];
+                    }
+                    if (message.values && message.values.length) {
+                        object.values = [];
+                        for (let j = 0; j < message.values.length; ++j)
+                            object.values[j] = $root.cormoran.zmk.custom_settings.SettingScalarValue.toObject(message.values[j], options, q + 1);
+                    }
+                    if (message.labels && message.labels.length) {
+                        object.labels = [];
+                        for (let j = 0; j < message.labels.length; ++j)
+                            object.labels[j] = message.labels[j];
+                    }
+                    return object;
+                };
+
+                SettingConstraintOptions.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return SettingConstraintOptions;
+            })();
+
+            custom_settings.SettingConstraintHidUsage = (function() {
+
+                function SettingConstraintHidUsage(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                SettingConstraintHidUsage.prototype.usagePage = 0;
+                SettingConstraintHidUsage.prototype.usageMin = 0;
+                SettingConstraintHidUsage.prototype.usageMax = 0;
+
+                SettingConstraintHidUsage.create = function create(properties) {
+                    return new SettingConstraintHidUsage(properties);
+                };
+
+                SettingConstraintHidUsage.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.usagePage != null && Object.hasOwnProperty.call(message, "usagePage"))
+                        writer.uint32(8).uint32(message.usagePage);
+                    if (message.usageMin != null && Object.hasOwnProperty.call(message, "usageMin"))
+                        writer.uint32(16).uint32(message.usageMin);
+                    if (message.usageMax != null && Object.hasOwnProperty.call(message, "usageMax"))
+                        writer.uint32(24).uint32(message.usageMax);
+                    return writer;
+                };
+
+                SettingConstraintHidUsage.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.SettingConstraintHidUsage();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.usagePage = reader.uint32();
+                                break;
+                            }
+                        case 2: {
+                                message.usageMin = reader.uint32();
+                                break;
+                            }
+                        case 3: {
+                                message.usageMax = reader.uint32();
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                SettingConstraintHidUsage.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.SettingConstraintHidUsage)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.SettingConstraintHidUsage: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.SettingConstraintHidUsage();
+                    if (object.usagePage != null)
+                        message.usagePage = object.usagePage >>> 0;
+                    if (object.usageMin != null)
+                        message.usageMin = object.usageMin >>> 0;
+                    if (object.usageMax != null)
+                        message.usageMax = object.usageMax >>> 0;
+                    return message;
+                };
+
+                SettingConstraintHidUsage.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (options.defaults) {
+                        object.usagePage = 0;
+                        object.usageMin = 0;
+                        object.usageMax = 0;
+                    }
+                    if (message.usagePage != null && Object.hasOwnProperty.call(message, "usagePage"))
+                        object.usagePage = message.usagePage;
+                    if (message.usageMin != null && Object.hasOwnProperty.call(message, "usageMin"))
+                        object.usageMin = message.usageMin;
+                    if (message.usageMax != null && Object.hasOwnProperty.call(message, "usageMax"))
+                        object.usageMax = message.usageMax;
+                    return object;
+                };
+
+                SettingConstraintHidUsage.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return SettingConstraintHidUsage;
+            })();
+
+            custom_settings.SettingConstraintLayerId = (function() {
+
+                function SettingConstraintLayerId(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                SettingConstraintLayerId.create = function create(properties) {
+                    return new SettingConstraintLayerId(properties);
+                };
+
+                SettingConstraintLayerId.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    return writer;
+                };
+
+                SettingConstraintLayerId.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.SettingConstraintLayerId();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                SettingConstraintLayerId.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.SettingConstraintLayerId)
+                        return object;
+                    return new $root.cormoran.zmk.custom_settings.SettingConstraintLayerId();
+                };
+
+                SettingConstraintLayerId.toObject = function toObject() {
+                    return {};
+                };
+
+                SettingConstraintLayerId.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return SettingConstraintLayerId;
+            })();
+
+            custom_settings.SettingConstraintBehaviorId = (function() {
+
+                function SettingConstraintBehaviorId(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                SettingConstraintBehaviorId.create = function create(properties) {
+                    return new SettingConstraintBehaviorId(properties);
+                };
+
+                SettingConstraintBehaviorId.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    return writer;
+                };
+
+                SettingConstraintBehaviorId.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.SettingConstraintBehaviorId();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                SettingConstraintBehaviorId.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.SettingConstraintBehaviorId)
+                        return object;
+                    return new $root.cormoran.zmk.custom_settings.SettingConstraintBehaviorId();
+                };
+
+                SettingConstraintBehaviorId.toObject = function toObject() {
+                    return {};
+                };
+
+                SettingConstraintBehaviorId.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return SettingConstraintBehaviorId;
+            })();
+
+            custom_settings.SettingConstraint = (function() {
+
+                function SettingConstraint(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                SettingConstraint.prototype.range = null;
+                SettingConstraint.prototype.options = null;
+                SettingConstraint.prototype.hidUsage = null;
+                SettingConstraint.prototype.layerId = null;
+                SettingConstraint.prototype.behaviorId = null;
+
+                let $oneOfFields;
+
+                Object.defineProperty(SettingConstraint.prototype, "constraintType", {
+                    get: $util.oneOfGetter($oneOfFields = ["range", "options", "hidUsage", "layerId", "behaviorId"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                SettingConstraint.create = function create(properties) {
+                    return new SettingConstraint(properties);
+                };
+
+                SettingConstraint.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.range != null && Object.hasOwnProperty.call(message, "range"))
+                        $root.cormoran.zmk.custom_settings.SettingConstraintRange.encode(message.range, writer.uint32(10).fork(), q + 1).ldelim();
+                    if (message.options != null && Object.hasOwnProperty.call(message, "options"))
+                        $root.cormoran.zmk.custom_settings.SettingConstraintOptions.encode(message.options, writer.uint32(18).fork(), q + 1).ldelim();
+                    if (message.hidUsage != null && Object.hasOwnProperty.call(message, "hidUsage"))
+                        $root.cormoran.zmk.custom_settings.SettingConstraintHidUsage.encode(message.hidUsage, writer.uint32(26).fork(), q + 1).ldelim();
+                    if (message.layerId != null && Object.hasOwnProperty.call(message, "layerId"))
+                        $root.cormoran.zmk.custom_settings.SettingConstraintLayerId.encode(message.layerId, writer.uint32(34).fork(), q + 1).ldelim();
+                    if (message.behaviorId != null && Object.hasOwnProperty.call(message, "behaviorId"))
+                        $root.cormoran.zmk.custom_settings.SettingConstraintBehaviorId.encode(message.behaviorId, writer.uint32(42).fork(), q + 1).ldelim();
+                    return writer;
+                };
+
+                SettingConstraint.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.SettingConstraint();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.range = $root.cormoran.zmk.custom_settings.SettingConstraintRange.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 2: {
+                                message.options = $root.cormoran.zmk.custom_settings.SettingConstraintOptions.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 3: {
+                                message.hidUsage = $root.cormoran.zmk.custom_settings.SettingConstraintHidUsage.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 4: {
+                                message.layerId = $root.cormoran.zmk.custom_settings.SettingConstraintLayerId.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 5: {
+                                message.behaviorId = $root.cormoran.zmk.custom_settings.SettingConstraintBehaviorId.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                SettingConstraint.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.SettingConstraint)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.SettingConstraint: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.SettingConstraint();
+                    if (object.range != null) {
+                        if (!$util.isObject(object.range))
+                            throw TypeError(".cormoran.zmk.custom_settings.SettingConstraint.range: object expected");
+                        message.range = $root.cormoran.zmk.custom_settings.SettingConstraintRange.fromObject(object.range, long + 1);
+                    }
+                    if (object.options != null) {
+                        if (!$util.isObject(object.options))
+                            throw TypeError(".cormoran.zmk.custom_settings.SettingConstraint.options: object expected");
+                        message.options = $root.cormoran.zmk.custom_settings.SettingConstraintOptions.fromObject(object.options, long + 1);
+                    }
+                    if (object.hidUsage != null) {
+                        if (!$util.isObject(object.hidUsage))
+                            throw TypeError(".cormoran.zmk.custom_settings.SettingConstraint.hidUsage: object expected");
+                        message.hidUsage = $root.cormoran.zmk.custom_settings.SettingConstraintHidUsage.fromObject(object.hidUsage, long + 1);
+                    }
+                    if (object.layerId != null) {
+                        if (!$util.isObject(object.layerId))
+                            throw TypeError(".cormoran.zmk.custom_settings.SettingConstraint.layerId: object expected");
+                        message.layerId = $root.cormoran.zmk.custom_settings.SettingConstraintLayerId.fromObject(object.layerId, long + 1);
+                    }
+                    if (object.behaviorId != null) {
+                        if (!$util.isObject(object.behaviorId))
+                            throw TypeError(".cormoran.zmk.custom_settings.SettingConstraint.behaviorId: object expected");
+                        message.behaviorId = $root.cormoran.zmk.custom_settings.SettingConstraintBehaviorId.fromObject(object.behaviorId, long + 1);
+                    }
+                    return message;
+                };
+
+                SettingConstraint.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (message.range != null && Object.hasOwnProperty.call(message, "range")) {
+                        object.range = $root.cormoran.zmk.custom_settings.SettingConstraintRange.toObject(message.range, options, q + 1);
+                        if (options.oneofs)
+                            object.constraintType = "range";
+                    }
+                    if (message.options != null && Object.hasOwnProperty.call(message, "options")) {
+                        object.options = $root.cormoran.zmk.custom_settings.SettingConstraintOptions.toObject(message.options, options, q + 1);
+                        if (options.oneofs)
+                            object.constraintType = "options";
+                    }
+                    if (message.hidUsage != null && Object.hasOwnProperty.call(message, "hidUsage")) {
+                        object.hidUsage = $root.cormoran.zmk.custom_settings.SettingConstraintHidUsage.toObject(message.hidUsage, options, q + 1);
+                        if (options.oneofs)
+                            object.constraintType = "hidUsage";
+                    }
+                    if (message.layerId != null && Object.hasOwnProperty.call(message, "layerId")) {
+                        object.layerId = $root.cormoran.zmk.custom_settings.SettingConstraintLayerId.toObject(message.layerId, options, q + 1);
+                        if (options.oneofs)
+                            object.constraintType = "layerId";
+                    }
+                    if (message.behaviorId != null && Object.hasOwnProperty.call(message, "behaviorId")) {
+                        object.behaviorId = $root.cormoran.zmk.custom_settings.SettingConstraintBehaviorId.toObject(message.behaviorId, options, q + 1);
+                        if (options.oneofs)
+                            object.constraintType = "behaviorId";
+                    }
+                    return object;
+                };
+
+                SettingConstraint.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return SettingConstraint;
+            })();
+
+            custom_settings.SettingRef = (function() {
+
+                function SettingRef(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                SettingRef.prototype.customSubsystemIndex = null;
+                SettingRef.prototype.key = null;
+                SettingRef.prototype.source = null;
+                SettingRef.prototype.arrayIndex = null;
+
+                let $oneOfFields;
+
+                Object.defineProperty(SettingRef.prototype, "_customSubsystemIndex", {
+                    get: $util.oneOfGetter($oneOfFields = ["customSubsystemIndex"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                Object.defineProperty(SettingRef.prototype, "_key", {
+                    get: $util.oneOfGetter($oneOfFields = ["key"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                Object.defineProperty(SettingRef.prototype, "_source", {
+                    get: $util.oneOfGetter($oneOfFields = ["source"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                Object.defineProperty(SettingRef.prototype, "_arrayIndex", {
+                    get: $util.oneOfGetter($oneOfFields = ["arrayIndex"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                SettingRef.create = function create(properties) {
+                    return new SettingRef(properties);
+                };
+
+                SettingRef.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.customSubsystemIndex != null && Object.hasOwnProperty.call(message, "customSubsystemIndex"))
+                        writer.uint32(8).uint32(message.customSubsystemIndex);
+                    if (message.key != null && Object.hasOwnProperty.call(message, "key"))
+                        writer.uint32(18).string(message.key);
+                    if (message.source != null && Object.hasOwnProperty.call(message, "source"))
+                        writer.uint32(24).uint32(message.source);
+                    if (message.arrayIndex != null && Object.hasOwnProperty.call(message, "arrayIndex"))
+                        writer.uint32(32).uint32(message.arrayIndex);
+                    return writer;
+                };
+
+                SettingRef.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.SettingRef();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.customSubsystemIndex = reader.uint32();
+                                break;
+                            }
+                        case 2: {
+                                message.key = reader.string();
+                                break;
+                            }
+                        case 3: {
+                                message.source = reader.uint32();
+                                break;
+                            }
+                        case 4: {
+                                message.arrayIndex = reader.uint32();
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                SettingRef.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.SettingRef)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.SettingRef: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.SettingRef();
+                    if (object.customSubsystemIndex != null)
+                        message.customSubsystemIndex = object.customSubsystemIndex >>> 0;
+                    if (object.key != null)
+                        message.key = String(object.key);
+                    if (object.source != null)
+                        message.source = object.source >>> 0;
+                    if (object.arrayIndex != null)
+                        message.arrayIndex = object.arrayIndex >>> 0;
+                    return message;
+                };
+
+                SettingRef.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (message.customSubsystemIndex != null && Object.hasOwnProperty.call(message, "customSubsystemIndex")) {
+                        object.customSubsystemIndex = message.customSubsystemIndex;
+                        if (options.oneofs)
+                            object._customSubsystemIndex = "customSubsystemIndex";
+                    }
+                    if (message.key != null && Object.hasOwnProperty.call(message, "key")) {
+                        object.key = message.key;
+                        if (options.oneofs)
+                            object._key = "key";
+                    }
+                    if (message.source != null && Object.hasOwnProperty.call(message, "source")) {
+                        object.source = message.source;
+                        if (options.oneofs)
+                            object._source = "source";
+                    }
+                    if (message.arrayIndex != null && Object.hasOwnProperty.call(message, "arrayIndex")) {
+                        object.arrayIndex = message.arrayIndex;
+                        if (options.oneofs)
+                            object._arrayIndex = "arrayIndex";
+                    }
+                    return object;
+                };
+
+                SettingRef.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return SettingRef;
+            })();
+
+            custom_settings.SettingScope = (function() {
+
+                function SettingScope(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                SettingScope.prototype.customSubsystemIndex = null;
+                SettingScope.prototype.key = null;
+                SettingScope.prototype.keyPrefix = null;
+                SettingScope.prototype.source = null;
+
+                let $oneOfFields;
+
+                Object.defineProperty(SettingScope.prototype, "_customSubsystemIndex", {
+                    get: $util.oneOfGetter($oneOfFields = ["customSubsystemIndex"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                Object.defineProperty(SettingScope.prototype, "_key", {
+                    get: $util.oneOfGetter($oneOfFields = ["key"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                Object.defineProperty(SettingScope.prototype, "_keyPrefix", {
+                    get: $util.oneOfGetter($oneOfFields = ["keyPrefix"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                Object.defineProperty(SettingScope.prototype, "_source", {
+                    get: $util.oneOfGetter($oneOfFields = ["source"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                SettingScope.create = function create(properties) {
+                    return new SettingScope(properties);
+                };
+
+                SettingScope.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.customSubsystemIndex != null && Object.hasOwnProperty.call(message, "customSubsystemIndex"))
+                        writer.uint32(8).uint32(message.customSubsystemIndex);
+                    if (message.key != null && Object.hasOwnProperty.call(message, "key"))
+                        writer.uint32(18).string(message.key);
+                    if (message.keyPrefix != null && Object.hasOwnProperty.call(message, "keyPrefix"))
+                        writer.uint32(26).string(message.keyPrefix);
+                    if (message.source != null && Object.hasOwnProperty.call(message, "source"))
+                        writer.uint32(32).uint32(message.source);
+                    return writer;
+                };
+
+                SettingScope.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.SettingScope();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.customSubsystemIndex = reader.uint32();
+                                break;
+                            }
+                        case 2: {
+                                message.key = reader.string();
+                                break;
+                            }
+                        case 3: {
+                                message.keyPrefix = reader.string();
+                                break;
+                            }
+                        case 4: {
+                                message.source = reader.uint32();
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                SettingScope.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.SettingScope)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.SettingScope: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.SettingScope();
+                    if (object.customSubsystemIndex != null)
+                        message.customSubsystemIndex = object.customSubsystemIndex >>> 0;
+                    if (object.key != null)
+                        message.key = String(object.key);
+                    if (object.keyPrefix != null)
+                        message.keyPrefix = String(object.keyPrefix);
+                    if (object.source != null)
+                        message.source = object.source >>> 0;
+                    return message;
+                };
+
+                SettingScope.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (message.customSubsystemIndex != null && Object.hasOwnProperty.call(message, "customSubsystemIndex")) {
+                        object.customSubsystemIndex = message.customSubsystemIndex;
+                        if (options.oneofs)
+                            object._customSubsystemIndex = "customSubsystemIndex";
+                    }
+                    if (message.key != null && Object.hasOwnProperty.call(message, "key")) {
+                        object.key = message.key;
+                        if (options.oneofs)
+                            object._key = "key";
+                    }
+                    if (message.keyPrefix != null && Object.hasOwnProperty.call(message, "keyPrefix")) {
+                        object.keyPrefix = message.keyPrefix;
+                        if (options.oneofs)
+                            object._keyPrefix = "keyPrefix";
+                    }
+                    if (message.source != null && Object.hasOwnProperty.call(message, "source")) {
+                        object.source = message.source;
+                        if (options.oneofs)
+                            object._source = "source";
+                    }
+                    return object;
+                };
+
+                SettingScope.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return SettingScope;
+            })();
+
+            custom_settings.SettingMeta = (function() {
+
+                function SettingMeta(properties) {
+                    this.constraints = [];
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                SettingMeta.prototype.confidentiality = 0;
+                SettingMeta.prototype.readPermission = 0;
+                SettingMeta.prototype.writePermission = 0;
+                SettingMeta.prototype.constraints = $util.emptyArray;
+
+                SettingMeta.create = function create(properties) {
+                    return new SettingMeta(properties);
+                };
+
+                SettingMeta.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.confidentiality != null && Object.hasOwnProperty.call(message, "confidentiality"))
+                        writer.uint32(8).int32(message.confidentiality);
+                    if (message.readPermission != null && Object.hasOwnProperty.call(message, "readPermission"))
+                        writer.uint32(16).int32(message.readPermission);
+                    if (message.writePermission != null && Object.hasOwnProperty.call(message, "writePermission"))
+                        writer.uint32(24).int32(message.writePermission);
+                    if (message.constraints != null && message.constraints.length)
+                        for (let i = 0; i < message.constraints.length; ++i)
+                            $root.cormoran.zmk.custom_settings.SettingConstraint.encode(message.constraints[i], writer.uint32(34).fork(), q + 1).ldelim();
+                    return writer;
+                };
+
+                SettingMeta.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.SettingMeta();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.confidentiality = reader.int32();
+                                break;
+                            }
+                        case 2: {
+                                message.readPermission = reader.int32();
+                                break;
+                            }
+                        case 3: {
+                                message.writePermission = reader.int32();
+                                break;
+                            }
+                        case 4: {
+                                if (!(message.constraints && message.constraints.length))
+                                    message.constraints = [];
+                                message.constraints.push($root.cormoran.zmk.custom_settings.SettingConstraint.decode(reader, reader.uint32(), undefined, long + 1));
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                SettingMeta.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.SettingMeta)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.SettingMeta: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.SettingMeta();
+                    switch (object.confidentiality) {
+                    default:
+                        if (typeof object.confidentiality === "number") {
+                            message.confidentiality = object.confidentiality;
+                            break;
+                        }
+                        break;
+                    case "SETTING_CONFIDENTIALITY_DEVICE_PRIVATE":
+                    case 0:
+                        message.confidentiality = 0;
+                        break;
+                    case "SETTING_CONFIDENTIALITY_RPC_PERSONAL":
+                    case 1:
+                        message.confidentiality = 1;
+                        break;
+                    case "SETTING_CONFIDENTIALITY_RPC_PUBLIC":
+                    case 2:
+                        message.confidentiality = 2;
+                        break;
+                    }
+                    switch (object.readPermission) {
+                    default:
+                        if (typeof object.readPermission === "number") {
+                            message.readPermission = object.readPermission;
+                            break;
+                        }
+                        break;
+                    case "SETTING_PERMISSION_UNSECURE":
+                    case 0:
+                        message.readPermission = 0;
+                        break;
+                    case "SETTING_PERMISSION_SECURE":
+                    case 1:
+                        message.readPermission = 1;
+                        break;
+                    }
+                    switch (object.writePermission) {
+                    default:
+                        if (typeof object.writePermission === "number") {
+                            message.writePermission = object.writePermission;
+                            break;
+                        }
+                        break;
+                    case "SETTING_PERMISSION_UNSECURE":
+                    case 0:
+                        message.writePermission = 0;
+                        break;
+                    case "SETTING_PERMISSION_SECURE":
+                    case 1:
+                        message.writePermission = 1;
+                        break;
+                    }
+                    if (object.constraints) {
+                        if (!Array.isArray(object.constraints))
+                            throw TypeError(".cormoran.zmk.custom_settings.SettingMeta.constraints: array expected");
+                        message.constraints = [];
+                        for (let i = 0; i < object.constraints.length; ++i) {
+                            if (!$util.isObject(object.constraints[i]))
+                                throw TypeError(".cormoran.zmk.custom_settings.SettingMeta.constraints: object expected");
+                            message.constraints[i] = $root.cormoran.zmk.custom_settings.SettingConstraint.fromObject(object.constraints[i], long + 1);
+                        }
+                    }
+                    return message;
+                };
+
+                SettingMeta.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (options.arrays || options.defaults)
+                        object.constraints = [];
+                    if (options.defaults) {
+                        object.confidentiality = options.enums === String ? "SETTING_CONFIDENTIALITY_DEVICE_PRIVATE" : 0;
+                        object.readPermission = options.enums === String ? "SETTING_PERMISSION_UNSECURE" : 0;
+                        object.writePermission = options.enums === String ? "SETTING_PERMISSION_UNSECURE" : 0;
+                    }
+                    if (message.confidentiality != null && Object.hasOwnProperty.call(message, "confidentiality"))
+                        object.confidentiality = options.enums === String ? $root.cormoran.zmk.custom_settings.SettingConfidentiality[message.confidentiality] === undefined ? message.confidentiality : $root.cormoran.zmk.custom_settings.SettingConfidentiality[message.confidentiality] : message.confidentiality;
+                    if (message.readPermission != null && Object.hasOwnProperty.call(message, "readPermission"))
+                        object.readPermission = options.enums === String ? $root.cormoran.zmk.custom_settings.SettingPermission[message.readPermission] === undefined ? message.readPermission : $root.cormoran.zmk.custom_settings.SettingPermission[message.readPermission] : message.readPermission;
+                    if (message.writePermission != null && Object.hasOwnProperty.call(message, "writePermission"))
+                        object.writePermission = options.enums === String ? $root.cormoran.zmk.custom_settings.SettingPermission[message.writePermission] === undefined ? message.writePermission : $root.cormoran.zmk.custom_settings.SettingPermission[message.writePermission] : message.writePermission;
+                    if (message.constraints && message.constraints.length) {
+                        object.constraints = [];
+                        for (let j = 0; j < message.constraints.length; ++j)
+                            object.constraints[j] = $root.cormoran.zmk.custom_settings.SettingConstraint.toObject(message.constraints[j], options, q + 1);
+                    }
+                    return object;
+                };
+
+                SettingMeta.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return SettingMeta;
+            })();
+
+            custom_settings.Setting = (function() {
+
+                function Setting(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                Setting.prototype.customSubsystemIndex = 0;
+                Setting.prototype.key = "";
+                Setting.prototype.meta = null;
+                Setting.prototype.hasUnsavedValue = false;
+                Setting.prototype.value = null;
+                Setting.prototype.source = 0;
+                Setting.prototype.defaultValue = null;
+
+                let $oneOfFields;
+
+                Object.defineProperty(Setting.prototype, "_meta", {
+                    get: $util.oneOfGetter($oneOfFields = ["meta"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                Object.defineProperty(Setting.prototype, "_defaultValue", {
+                    get: $util.oneOfGetter($oneOfFields = ["defaultValue"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                Setting.create = function create(properties) {
+                    return new Setting(properties);
+                };
+
+                Setting.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.customSubsystemIndex != null && Object.hasOwnProperty.call(message, "customSubsystemIndex"))
+                        writer.uint32(8).uint32(message.customSubsystemIndex);
+                    if (message.key != null && Object.hasOwnProperty.call(message, "key"))
+                        writer.uint32(18).string(message.key);
+                    if (message.meta != null && Object.hasOwnProperty.call(message, "meta"))
+                        $root.cormoran.zmk.custom_settings.SettingMeta.encode(message.meta, writer.uint32(26).fork(), q + 1).ldelim();
+                    if (message.hasUnsavedValue != null && Object.hasOwnProperty.call(message, "hasUnsavedValue"))
+                        writer.uint32(64).bool(message.hasUnsavedValue);
+                    if (message.value != null && Object.hasOwnProperty.call(message, "value"))
+                        $root.cormoran.zmk.custom_settings.SettingValue.encode(message.value, writer.uint32(74).fork(), q + 1).ldelim();
+                    if (message.source != null && Object.hasOwnProperty.call(message, "source"))
+                        writer.uint32(80).uint32(message.source);
+                    if (message.defaultValue != null && Object.hasOwnProperty.call(message, "defaultValue"))
+                        $root.cormoran.zmk.custom_settings.SettingValue.encode(message.defaultValue, writer.uint32(90).fork(), q + 1).ldelim();
+                    return writer;
+                };
+
+                Setting.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.Setting();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.customSubsystemIndex = reader.uint32();
+                                break;
+                            }
+                        case 2: {
+                                message.key = reader.string();
+                                break;
+                            }
+                        case 3: {
+                                message.meta = $root.cormoran.zmk.custom_settings.SettingMeta.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 8: {
+                                message.hasUnsavedValue = reader.bool();
+                                break;
+                            }
+                        case 9: {
+                                message.value = $root.cormoran.zmk.custom_settings.SettingValue.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 10: {
+                                message.source = reader.uint32();
+                                break;
+                            }
+                        case 11: {
+                                message.defaultValue = $root.cormoran.zmk.custom_settings.SettingValue.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                Setting.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.Setting)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.Setting: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.Setting();
+                    if (object.customSubsystemIndex != null)
+                        message.customSubsystemIndex = object.customSubsystemIndex >>> 0;
+                    if (object.key != null)
+                        message.key = String(object.key);
+                    if (object.meta != null) {
+                        if (!$util.isObject(object.meta))
+                            throw TypeError(".cormoran.zmk.custom_settings.Setting.meta: object expected");
+                        message.meta = $root.cormoran.zmk.custom_settings.SettingMeta.fromObject(object.meta, long + 1);
+                    }
+                    if (object.hasUnsavedValue != null)
+                        message.hasUnsavedValue = Boolean(object.hasUnsavedValue);
+                    if (object.value != null) {
+                        if (!$util.isObject(object.value))
+                            throw TypeError(".cormoran.zmk.custom_settings.Setting.value: object expected");
+                        message.value = $root.cormoran.zmk.custom_settings.SettingValue.fromObject(object.value, long + 1);
+                    }
+                    if (object.source != null)
+                        message.source = object.source >>> 0;
+                    if (object.defaultValue != null) {
+                        if (!$util.isObject(object.defaultValue))
+                            throw TypeError(".cormoran.zmk.custom_settings.Setting.defaultValue: object expected");
+                        message.defaultValue = $root.cormoran.zmk.custom_settings.SettingValue.fromObject(object.defaultValue, long + 1);
+                    }
+                    return message;
+                };
+
+                Setting.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (options.defaults) {
+                        object.customSubsystemIndex = 0;
+                        object.key = "";
+                        object.hasUnsavedValue = false;
+                        object.value = null;
+                        object.source = 0;
+                    }
+                    if (message.customSubsystemIndex != null && Object.hasOwnProperty.call(message, "customSubsystemIndex"))
+                        object.customSubsystemIndex = message.customSubsystemIndex;
+                    if (message.key != null && Object.hasOwnProperty.call(message, "key"))
+                        object.key = message.key;
+                    if (message.meta != null && Object.hasOwnProperty.call(message, "meta")) {
+                        object.meta = $root.cormoran.zmk.custom_settings.SettingMeta.toObject(message.meta, options, q + 1);
+                        if (options.oneofs)
+                            object._meta = "meta";
+                    }
+                    if (message.hasUnsavedValue != null && Object.hasOwnProperty.call(message, "hasUnsavedValue"))
+                        object.hasUnsavedValue = message.hasUnsavedValue;
+                    if (message.value != null && Object.hasOwnProperty.call(message, "value"))
+                        object.value = $root.cormoran.zmk.custom_settings.SettingValue.toObject(message.value, options, q + 1);
+                    if (message.source != null && Object.hasOwnProperty.call(message, "source"))
+                        object.source = message.source;
+                    if (message.defaultValue != null && Object.hasOwnProperty.call(message, "defaultValue")) {
+                        object.defaultValue = $root.cormoran.zmk.custom_settings.SettingValue.toObject(message.defaultValue, options, q + 1);
+                        if (options.oneofs)
+                            object._defaultValue = "defaultValue";
+                    }
+                    return object;
+                };
+
+                Setting.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return Setting;
+            })();
+
+            custom_settings.ListSettingsRequest = (function() {
+
+                function ListSettingsRequest(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                ListSettingsRequest.prototype.scope = null;
+                ListSettingsRequest.prototype.requireMeta = false;
+                ListSettingsRequest.prototype.requireDefault = false;
+
+                ListSettingsRequest.create = function create(properties) {
+                    return new ListSettingsRequest(properties);
+                };
+
+                ListSettingsRequest.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.scope != null && Object.hasOwnProperty.call(message, "scope"))
+                        $root.cormoran.zmk.custom_settings.SettingScope.encode(message.scope, writer.uint32(10).fork(), q + 1).ldelim();
+                    if (message.requireMeta != null && Object.hasOwnProperty.call(message, "requireMeta"))
+                        writer.uint32(16).bool(message.requireMeta);
+                    if (message.requireDefault != null && Object.hasOwnProperty.call(message, "requireDefault"))
+                        writer.uint32(24).bool(message.requireDefault);
+                    return writer;
+                };
+
+                ListSettingsRequest.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.ListSettingsRequest();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.scope = $root.cormoran.zmk.custom_settings.SettingScope.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 2: {
+                                message.requireMeta = reader.bool();
+                                break;
+                            }
+                        case 3: {
+                                message.requireDefault = reader.bool();
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                ListSettingsRequest.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.ListSettingsRequest)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.ListSettingsRequest: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.ListSettingsRequest();
+                    if (object.scope != null) {
+                        if (!$util.isObject(object.scope))
+                            throw TypeError(".cormoran.zmk.custom_settings.ListSettingsRequest.scope: object expected");
+                        message.scope = $root.cormoran.zmk.custom_settings.SettingScope.fromObject(object.scope, long + 1);
+                    }
+                    if (object.requireMeta != null)
+                        message.requireMeta = Boolean(object.requireMeta);
+                    if (object.requireDefault != null)
+                        message.requireDefault = Boolean(object.requireDefault);
+                    return message;
+                };
+
+                ListSettingsRequest.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (options.defaults) {
+                        object.scope = null;
+                        object.requireMeta = false;
+                        object.requireDefault = false;
+                    }
+                    if (message.scope != null && Object.hasOwnProperty.call(message, "scope"))
+                        object.scope = $root.cormoran.zmk.custom_settings.SettingScope.toObject(message.scope, options, q + 1);
+                    if (message.requireMeta != null && Object.hasOwnProperty.call(message, "requireMeta"))
+                        object.requireMeta = message.requireMeta;
+                    if (message.requireDefault != null && Object.hasOwnProperty.call(message, "requireDefault"))
+                        object.requireDefault = message.requireDefault;
+                    return object;
+                };
+
+                ListSettingsRequest.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return ListSettingsRequest;
+            })();
+
+            custom_settings.GetSettingRequest = (function() {
+
+                function GetSettingRequest(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                GetSettingRequest.prototype.setting = null;
+                GetSettingRequest.prototype.requireMeta = false;
+                GetSettingRequest.prototype.requireDefault = false;
+
+                GetSettingRequest.create = function create(properties) {
+                    return new GetSettingRequest(properties);
+                };
+
+                GetSettingRequest.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.setting != null && Object.hasOwnProperty.call(message, "setting"))
+                        $root.cormoran.zmk.custom_settings.SettingRef.encode(message.setting, writer.uint32(10).fork(), q + 1).ldelim();
+                    if (message.requireMeta != null && Object.hasOwnProperty.call(message, "requireMeta"))
+                        writer.uint32(16).bool(message.requireMeta);
+                    if (message.requireDefault != null && Object.hasOwnProperty.call(message, "requireDefault"))
+                        writer.uint32(24).bool(message.requireDefault);
+                    return writer;
+                };
+
+                GetSettingRequest.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.GetSettingRequest();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.setting = $root.cormoran.zmk.custom_settings.SettingRef.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 2: {
+                                message.requireMeta = reader.bool();
+                                break;
+                            }
+                        case 3: {
+                                message.requireDefault = reader.bool();
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                GetSettingRequest.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.GetSettingRequest)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.GetSettingRequest: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.GetSettingRequest();
+                    if (object.setting != null) {
+                        if (!$util.isObject(object.setting))
+                            throw TypeError(".cormoran.zmk.custom_settings.GetSettingRequest.setting: object expected");
+                        message.setting = $root.cormoran.zmk.custom_settings.SettingRef.fromObject(object.setting, long + 1);
+                    }
+                    if (object.requireMeta != null)
+                        message.requireMeta = Boolean(object.requireMeta);
+                    if (object.requireDefault != null)
+                        message.requireDefault = Boolean(object.requireDefault);
+                    return message;
+                };
+
+                GetSettingRequest.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (options.defaults) {
+                        object.setting = null;
+                        object.requireMeta = false;
+                        object.requireDefault = false;
+                    }
+                    if (message.setting != null && Object.hasOwnProperty.call(message, "setting"))
+                        object.setting = $root.cormoran.zmk.custom_settings.SettingRef.toObject(message.setting, options, q + 1);
+                    if (message.requireMeta != null && Object.hasOwnProperty.call(message, "requireMeta"))
+                        object.requireMeta = message.requireMeta;
+                    if (message.requireDefault != null && Object.hasOwnProperty.call(message, "requireDefault"))
+                        object.requireDefault = message.requireDefault;
+                    return object;
+                };
+
+                GetSettingRequest.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return GetSettingRequest;
+            })();
+
+            custom_settings.WriteSettingRequest = (function() {
+
+                function WriteSettingRequest(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                WriteSettingRequest.prototype.setting = null;
+                WriteSettingRequest.prototype.value = null;
+                WriteSettingRequest.prototype.mode = 0;
+
+                WriteSettingRequest.create = function create(properties) {
+                    return new WriteSettingRequest(properties);
+                };
+
+                WriteSettingRequest.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.setting != null && Object.hasOwnProperty.call(message, "setting"))
+                        $root.cormoran.zmk.custom_settings.SettingRef.encode(message.setting, writer.uint32(10).fork(), q + 1).ldelim();
+                    if (message.value != null && Object.hasOwnProperty.call(message, "value"))
+                        $root.cormoran.zmk.custom_settings.SettingValue.encode(message.value, writer.uint32(18).fork(), q + 1).ldelim();
+                    if (message.mode != null && Object.hasOwnProperty.call(message, "mode"))
+                        writer.uint32(24).int32(message.mode);
+                    return writer;
+                };
+
+                WriteSettingRequest.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.WriteSettingRequest();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.setting = $root.cormoran.zmk.custom_settings.SettingRef.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 2: {
+                                message.value = $root.cormoran.zmk.custom_settings.SettingValue.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 3: {
+                                message.mode = reader.int32();
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                WriteSettingRequest.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.WriteSettingRequest)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.WriteSettingRequest: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.WriteSettingRequest();
+                    if (object.setting != null) {
+                        if (!$util.isObject(object.setting))
+                            throw TypeError(".cormoran.zmk.custom_settings.WriteSettingRequest.setting: object expected");
+                        message.setting = $root.cormoran.zmk.custom_settings.SettingRef.fromObject(object.setting, long + 1);
+                    }
+                    if (object.value != null) {
+                        if (!$util.isObject(object.value))
+                            throw TypeError(".cormoran.zmk.custom_settings.WriteSettingRequest.value: object expected");
+                        message.value = $root.cormoran.zmk.custom_settings.SettingValue.fromObject(object.value, long + 1);
+                    }
+                    switch (object.mode) {
+                    default:
+                        if (typeof object.mode === "number") {
+                            message.mode = object.mode;
+                            break;
+                        }
+                        break;
+                    case "SETTING_WRITE_MODE_MEMORY":
+                    case 0:
+                        message.mode = 0;
+                        break;
+                    case "SETTING_WRITE_MODE_PERSIST":
+                    case 1:
+                        message.mode = 1;
+                        break;
+                    }
+                    return message;
+                };
+
+                WriteSettingRequest.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (options.defaults) {
+                        object.setting = null;
+                        object.value = null;
+                        object.mode = options.enums === String ? "SETTING_WRITE_MODE_MEMORY" : 0;
+                    }
+                    if (message.setting != null && Object.hasOwnProperty.call(message, "setting"))
+                        object.setting = $root.cormoran.zmk.custom_settings.SettingRef.toObject(message.setting, options, q + 1);
+                    if (message.value != null && Object.hasOwnProperty.call(message, "value"))
+                        object.value = $root.cormoran.zmk.custom_settings.SettingValue.toObject(message.value, options, q + 1);
+                    if (message.mode != null && Object.hasOwnProperty.call(message, "mode"))
+                        object.mode = options.enums === String ? $root.cormoran.zmk.custom_settings.SettingWriteMode[message.mode] === undefined ? message.mode : $root.cormoran.zmk.custom_settings.SettingWriteMode[message.mode] : message.mode;
+                    return object;
+                };
+
+                WriteSettingRequest.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return WriteSettingRequest;
+            })();
+
+            custom_settings.PushBackArrayRequest = (function() {
+
+                function PushBackArrayRequest(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                PushBackArrayRequest.prototype.setting = null;
+                PushBackArrayRequest.prototype.value = null;
+                PushBackArrayRequest.prototype.mode = 0;
+
+                PushBackArrayRequest.create = function create(properties) {
+                    return new PushBackArrayRequest(properties);
+                };
+
+                PushBackArrayRequest.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.setting != null && Object.hasOwnProperty.call(message, "setting"))
+                        $root.cormoran.zmk.custom_settings.SettingRef.encode(message.setting, writer.uint32(10).fork(), q + 1).ldelim();
+                    if (message.value != null && Object.hasOwnProperty.call(message, "value"))
+                        $root.cormoran.zmk.custom_settings.SettingScalarValue.encode(message.value, writer.uint32(18).fork(), q + 1).ldelim();
+                    if (message.mode != null && Object.hasOwnProperty.call(message, "mode"))
+                        writer.uint32(24).int32(message.mode);
+                    return writer;
+                };
+
+                PushBackArrayRequest.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.PushBackArrayRequest();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.setting = $root.cormoran.zmk.custom_settings.SettingRef.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 2: {
+                                message.value = $root.cormoran.zmk.custom_settings.SettingScalarValue.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 3: {
+                                message.mode = reader.int32();
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                PushBackArrayRequest.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.PushBackArrayRequest)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.PushBackArrayRequest: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.PushBackArrayRequest();
+                    if (object.setting != null) {
+                        if (!$util.isObject(object.setting))
+                            throw TypeError(".cormoran.zmk.custom_settings.PushBackArrayRequest.setting: object expected");
+                        message.setting = $root.cormoran.zmk.custom_settings.SettingRef.fromObject(object.setting, long + 1);
+                    }
+                    if (object.value != null) {
+                        if (!$util.isObject(object.value))
+                            throw TypeError(".cormoran.zmk.custom_settings.PushBackArrayRequest.value: object expected");
+                        message.value = $root.cormoran.zmk.custom_settings.SettingScalarValue.fromObject(object.value, long + 1);
+                    }
+                    switch (object.mode) {
+                    default:
+                        if (typeof object.mode === "number") {
+                            message.mode = object.mode;
+                            break;
+                        }
+                        break;
+                    case "SETTING_WRITE_MODE_MEMORY":
+                    case 0:
+                        message.mode = 0;
+                        break;
+                    case "SETTING_WRITE_MODE_PERSIST":
+                    case 1:
+                        message.mode = 1;
+                        break;
+                    }
+                    return message;
+                };
+
+                PushBackArrayRequest.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (options.defaults) {
+                        object.setting = null;
+                        object.value = null;
+                        object.mode = options.enums === String ? "SETTING_WRITE_MODE_MEMORY" : 0;
+                    }
+                    if (message.setting != null && Object.hasOwnProperty.call(message, "setting"))
+                        object.setting = $root.cormoran.zmk.custom_settings.SettingRef.toObject(message.setting, options, q + 1);
+                    if (message.value != null && Object.hasOwnProperty.call(message, "value"))
+                        object.value = $root.cormoran.zmk.custom_settings.SettingScalarValue.toObject(message.value, options, q + 1);
+                    if (message.mode != null && Object.hasOwnProperty.call(message, "mode"))
+                        object.mode = options.enums === String ? $root.cormoran.zmk.custom_settings.SettingWriteMode[message.mode] === undefined ? message.mode : $root.cormoran.zmk.custom_settings.SettingWriteMode[message.mode] : message.mode;
+                    return object;
+                };
+
+                PushBackArrayRequest.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return PushBackArrayRequest;
+            })();
+
+            custom_settings.PopBackArrayRequest = (function() {
+
+                function PopBackArrayRequest(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                PopBackArrayRequest.prototype.setting = null;
+                PopBackArrayRequest.prototype.mode = 0;
+
+                PopBackArrayRequest.create = function create(properties) {
+                    return new PopBackArrayRequest(properties);
+                };
+
+                PopBackArrayRequest.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.setting != null && Object.hasOwnProperty.call(message, "setting"))
+                        $root.cormoran.zmk.custom_settings.SettingRef.encode(message.setting, writer.uint32(10).fork(), q + 1).ldelim();
+                    if (message.mode != null && Object.hasOwnProperty.call(message, "mode"))
+                        writer.uint32(16).int32(message.mode);
+                    return writer;
+                };
+
+                PopBackArrayRequest.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.PopBackArrayRequest();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.setting = $root.cormoran.zmk.custom_settings.SettingRef.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 2: {
+                                message.mode = reader.int32();
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                PopBackArrayRequest.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.PopBackArrayRequest)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.PopBackArrayRequest: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.PopBackArrayRequest();
+                    if (object.setting != null) {
+                        if (!$util.isObject(object.setting))
+                            throw TypeError(".cormoran.zmk.custom_settings.PopBackArrayRequest.setting: object expected");
+                        message.setting = $root.cormoran.zmk.custom_settings.SettingRef.fromObject(object.setting, long + 1);
+                    }
+                    switch (object.mode) {
+                    default:
+                        if (typeof object.mode === "number") {
+                            message.mode = object.mode;
+                            break;
+                        }
+                        break;
+                    case "SETTING_WRITE_MODE_MEMORY":
+                    case 0:
+                        message.mode = 0;
+                        break;
+                    case "SETTING_WRITE_MODE_PERSIST":
+                    case 1:
+                        message.mode = 1;
+                        break;
+                    }
+                    return message;
+                };
+
+                PopBackArrayRequest.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (options.defaults) {
+                        object.setting = null;
+                        object.mode = options.enums === String ? "SETTING_WRITE_MODE_MEMORY" : 0;
+                    }
+                    if (message.setting != null && Object.hasOwnProperty.call(message, "setting"))
+                        object.setting = $root.cormoran.zmk.custom_settings.SettingRef.toObject(message.setting, options, q + 1);
+                    if (message.mode != null && Object.hasOwnProperty.call(message, "mode"))
+                        object.mode = options.enums === String ? $root.cormoran.zmk.custom_settings.SettingWriteMode[message.mode] === undefined ? message.mode : $root.cormoran.zmk.custom_settings.SettingWriteMode[message.mode] : message.mode;
+                    return object;
+                };
+
+                PopBackArrayRequest.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return PopBackArrayRequest;
+            })();
+
+            custom_settings.CreateSettingRequest = (function() {
+
+                function CreateSettingRequest(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                CreateSettingRequest.prototype.setting = null;
+                CreateSettingRequest.prototype.value = null;
+                CreateSettingRequest.prototype.mode = 0;
+
+                CreateSettingRequest.create = function create(properties) {
+                    return new CreateSettingRequest(properties);
+                };
+
+                CreateSettingRequest.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.setting != null && Object.hasOwnProperty.call(message, "setting"))
+                        $root.cormoran.zmk.custom_settings.SettingRef.encode(message.setting, writer.uint32(10).fork(), q + 1).ldelim();
+                    if (message.value != null && Object.hasOwnProperty.call(message, "value"))
+                        $root.cormoran.zmk.custom_settings.SettingValue.encode(message.value, writer.uint32(18).fork(), q + 1).ldelim();
+                    if (message.mode != null && Object.hasOwnProperty.call(message, "mode"))
+                        writer.uint32(24).int32(message.mode);
+                    return writer;
+                };
+
+                CreateSettingRequest.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.CreateSettingRequest();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.setting = $root.cormoran.zmk.custom_settings.SettingRef.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 2: {
+                                message.value = $root.cormoran.zmk.custom_settings.SettingValue.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 3: {
+                                message.mode = reader.int32();
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                CreateSettingRequest.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.CreateSettingRequest)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.CreateSettingRequest: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.CreateSettingRequest();
+                    if (object.setting != null) {
+                        if (!$util.isObject(object.setting))
+                            throw TypeError(".cormoran.zmk.custom_settings.CreateSettingRequest.setting: object expected");
+                        message.setting = $root.cormoran.zmk.custom_settings.SettingRef.fromObject(object.setting, long + 1);
+                    }
+                    if (object.value != null) {
+                        if (!$util.isObject(object.value))
+                            throw TypeError(".cormoran.zmk.custom_settings.CreateSettingRequest.value: object expected");
+                        message.value = $root.cormoran.zmk.custom_settings.SettingValue.fromObject(object.value, long + 1);
+                    }
+                    switch (object.mode) {
+                    default:
+                        if (typeof object.mode === "number") {
+                            message.mode = object.mode;
+                            break;
+                        }
+                        break;
+                    case "SETTING_WRITE_MODE_MEMORY":
+                    case 0:
+                        message.mode = 0;
+                        break;
+                    case "SETTING_WRITE_MODE_PERSIST":
+                    case 1:
+                        message.mode = 1;
+                        break;
+                    }
+                    return message;
+                };
+
+                CreateSettingRequest.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (options.defaults) {
+                        object.setting = null;
+                        object.value = null;
+                        object.mode = options.enums === String ? "SETTING_WRITE_MODE_MEMORY" : 0;
+                    }
+                    if (message.setting != null && Object.hasOwnProperty.call(message, "setting"))
+                        object.setting = $root.cormoran.zmk.custom_settings.SettingRef.toObject(message.setting, options, q + 1);
+                    if (message.value != null && Object.hasOwnProperty.call(message, "value"))
+                        object.value = $root.cormoran.zmk.custom_settings.SettingValue.toObject(message.value, options, q + 1);
+                    if (message.mode != null && Object.hasOwnProperty.call(message, "mode"))
+                        object.mode = options.enums === String ? $root.cormoran.zmk.custom_settings.SettingWriteMode[message.mode] === undefined ? message.mode : $root.cormoran.zmk.custom_settings.SettingWriteMode[message.mode] : message.mode;
+                    return object;
+                };
+
+                CreateSettingRequest.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return CreateSettingRequest;
+            })();
+
+            custom_settings.DeleteSettingRequest = (function() {
+
+                function DeleteSettingRequest(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                DeleteSettingRequest.prototype.setting = null;
+
+                DeleteSettingRequest.create = function create(properties) {
+                    return new DeleteSettingRequest(properties);
+                };
+
+                DeleteSettingRequest.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.setting != null && Object.hasOwnProperty.call(message, "setting"))
+                        $root.cormoran.zmk.custom_settings.SettingRef.encode(message.setting, writer.uint32(10).fork(), q + 1).ldelim();
+                    return writer;
+                };
+
+                DeleteSettingRequest.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.DeleteSettingRequest();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.setting = $root.cormoran.zmk.custom_settings.SettingRef.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                DeleteSettingRequest.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.DeleteSettingRequest)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.DeleteSettingRequest: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.DeleteSettingRequest();
+                    if (object.setting != null) {
+                        if (!$util.isObject(object.setting))
+                            throw TypeError(".cormoran.zmk.custom_settings.DeleteSettingRequest.setting: object expected");
+                        message.setting = $root.cormoran.zmk.custom_settings.SettingRef.fromObject(object.setting, long + 1);
+                    }
+                    return message;
+                };
+
+                DeleteSettingRequest.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (options.defaults)
+                        object.setting = null;
+                    if (message.setting != null && Object.hasOwnProperty.call(message, "setting"))
+                        object.setting = $root.cormoran.zmk.custom_settings.SettingRef.toObject(message.setting, options, q + 1);
+                    return object;
+                };
+
+                DeleteSettingRequest.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return DeleteSettingRequest;
+            })();
+
+            custom_settings.SaveSettingsRequest = (function() {
+
+                function SaveSettingsRequest(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                SaveSettingsRequest.prototype.scope = null;
+
+                SaveSettingsRequest.create = function create(properties) {
+                    return new SaveSettingsRequest(properties);
+                };
+
+                SaveSettingsRequest.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.scope != null && Object.hasOwnProperty.call(message, "scope"))
+                        $root.cormoran.zmk.custom_settings.SettingScope.encode(message.scope, writer.uint32(10).fork(), q + 1).ldelim();
+                    return writer;
+                };
+
+                SaveSettingsRequest.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.SaveSettingsRequest();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.scope = $root.cormoran.zmk.custom_settings.SettingScope.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                SaveSettingsRequest.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.SaveSettingsRequest)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.SaveSettingsRequest: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.SaveSettingsRequest();
+                    if (object.scope != null) {
+                        if (!$util.isObject(object.scope))
+                            throw TypeError(".cormoran.zmk.custom_settings.SaveSettingsRequest.scope: object expected");
+                        message.scope = $root.cormoran.zmk.custom_settings.SettingScope.fromObject(object.scope, long + 1);
+                    }
+                    return message;
+                };
+
+                SaveSettingsRequest.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (options.defaults)
+                        object.scope = null;
+                    if (message.scope != null && Object.hasOwnProperty.call(message, "scope"))
+                        object.scope = $root.cormoran.zmk.custom_settings.SettingScope.toObject(message.scope, options, q + 1);
+                    return object;
+                };
+
+                SaveSettingsRequest.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return SaveSettingsRequest;
+            })();
+
+            custom_settings.DiscardSettingsRequest = (function() {
+
+                function DiscardSettingsRequest(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                DiscardSettingsRequest.prototype.scope = null;
+
+                DiscardSettingsRequest.create = function create(properties) {
+                    return new DiscardSettingsRequest(properties);
+                };
+
+                DiscardSettingsRequest.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.scope != null && Object.hasOwnProperty.call(message, "scope"))
+                        $root.cormoran.zmk.custom_settings.SettingScope.encode(message.scope, writer.uint32(10).fork(), q + 1).ldelim();
+                    return writer;
+                };
+
+                DiscardSettingsRequest.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.DiscardSettingsRequest();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.scope = $root.cormoran.zmk.custom_settings.SettingScope.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                DiscardSettingsRequest.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.DiscardSettingsRequest)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.DiscardSettingsRequest: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.DiscardSettingsRequest();
+                    if (object.scope != null) {
+                        if (!$util.isObject(object.scope))
+                            throw TypeError(".cormoran.zmk.custom_settings.DiscardSettingsRequest.scope: object expected");
+                        message.scope = $root.cormoran.zmk.custom_settings.SettingScope.fromObject(object.scope, long + 1);
+                    }
+                    return message;
+                };
+
+                DiscardSettingsRequest.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (options.defaults)
+                        object.scope = null;
+                    if (message.scope != null && Object.hasOwnProperty.call(message, "scope"))
+                        object.scope = $root.cormoran.zmk.custom_settings.SettingScope.toObject(message.scope, options, q + 1);
+                    return object;
+                };
+
+                DiscardSettingsRequest.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return DiscardSettingsRequest;
+            })();
+
+            custom_settings.ResetSettingsRequest = (function() {
+
+                function ResetSettingsRequest(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                ResetSettingsRequest.prototype.scope = null;
+
+                ResetSettingsRequest.create = function create(properties) {
+                    return new ResetSettingsRequest(properties);
+                };
+
+                ResetSettingsRequest.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.scope != null && Object.hasOwnProperty.call(message, "scope"))
+                        $root.cormoran.zmk.custom_settings.SettingScope.encode(message.scope, writer.uint32(10).fork(), q + 1).ldelim();
+                    return writer;
+                };
+
+                ResetSettingsRequest.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.ResetSettingsRequest();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.scope = $root.cormoran.zmk.custom_settings.SettingScope.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                ResetSettingsRequest.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.ResetSettingsRequest)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.ResetSettingsRequest: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.ResetSettingsRequest();
+                    if (object.scope != null) {
+                        if (!$util.isObject(object.scope))
+                            throw TypeError(".cormoran.zmk.custom_settings.ResetSettingsRequest.scope: object expected");
+                        message.scope = $root.cormoran.zmk.custom_settings.SettingScope.fromObject(object.scope, long + 1);
+                    }
+                    return message;
+                };
+
+                ResetSettingsRequest.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (options.defaults)
+                        object.scope = null;
+                    if (message.scope != null && Object.hasOwnProperty.call(message, "scope"))
+                        object.scope = $root.cormoran.zmk.custom_settings.SettingScope.toObject(message.scope, options, q + 1);
+                    return object;
+                };
+
+                ResetSettingsRequest.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return ResetSettingsRequest;
+            })();
+
+            custom_settings.WriteValueChunkRequest = (function() {
+
+                function WriteValueChunkRequest(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                WriteValueChunkRequest.prototype.setting = null;
+                WriteValueChunkRequest.prototype.totalSize = 0;
+                WriteValueChunkRequest.prototype.offset = 0;
+                WriteValueChunkRequest.prototype.data = $util.newBuffer([]);
+                WriteValueChunkRequest.prototype.commit = false;
+                WriteValueChunkRequest.prototype.mode = 0;
+
+                WriteValueChunkRequest.create = function create(properties) {
+                    return new WriteValueChunkRequest(properties);
+                };
+
+                WriteValueChunkRequest.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.setting != null && Object.hasOwnProperty.call(message, "setting"))
+                        $root.cormoran.zmk.custom_settings.SettingRef.encode(message.setting, writer.uint32(10).fork(), q + 1).ldelim();
+                    if (message.totalSize != null && Object.hasOwnProperty.call(message, "totalSize"))
+                        writer.uint32(16).uint32(message.totalSize);
+                    if (message.offset != null && Object.hasOwnProperty.call(message, "offset"))
+                        writer.uint32(24).uint32(message.offset);
+                    if (message.data != null && Object.hasOwnProperty.call(message, "data"))
+                        writer.uint32(34).bytes(message.data);
+                    if (message.commit != null && Object.hasOwnProperty.call(message, "commit"))
+                        writer.uint32(40).bool(message.commit);
+                    if (message.mode != null && Object.hasOwnProperty.call(message, "mode"))
+                        writer.uint32(48).int32(message.mode);
+                    return writer;
+                };
+
+                WriteValueChunkRequest.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.WriteValueChunkRequest();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.setting = $root.cormoran.zmk.custom_settings.SettingRef.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 2: {
+                                message.totalSize = reader.uint32();
+                                break;
+                            }
+                        case 3: {
+                                message.offset = reader.uint32();
+                                break;
+                            }
+                        case 4: {
+                                message.data = reader.bytes();
+                                break;
+                            }
+                        case 5: {
+                                message.commit = reader.bool();
+                                break;
+                            }
+                        case 6: {
+                                message.mode = reader.int32();
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                WriteValueChunkRequest.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.WriteValueChunkRequest)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.WriteValueChunkRequest: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.WriteValueChunkRequest();
+                    if (object.setting != null) {
+                        if (!$util.isObject(object.setting))
+                            throw TypeError(".cormoran.zmk.custom_settings.WriteValueChunkRequest.setting: object expected");
+                        message.setting = $root.cormoran.zmk.custom_settings.SettingRef.fromObject(object.setting, long + 1);
+                    }
+                    if (object.totalSize != null)
+                        message.totalSize = object.totalSize >>> 0;
+                    if (object.offset != null)
+                        message.offset = object.offset >>> 0;
+                    if (object.data != null)
+                        if (typeof object.data === "string")
+                            $util.base64.decode(object.data, message.data = $util.newBuffer($util.base64.length(object.data)), 0);
+                        else if (object.data.length >= 0)
+                            message.data = object.data;
+                    if (object.commit != null)
+                        message.commit = Boolean(object.commit);
+                    switch (object.mode) {
+                    default:
+                        if (typeof object.mode === "number") {
+                            message.mode = object.mode;
+                            break;
+                        }
+                        break;
+                    case "SETTING_WRITE_MODE_MEMORY":
+                    case 0:
+                        message.mode = 0;
+                        break;
+                    case "SETTING_WRITE_MODE_PERSIST":
+                    case 1:
+                        message.mode = 1;
+                        break;
+                    }
+                    return message;
+                };
+
+                WriteValueChunkRequest.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (options.defaults) {
+                        object.setting = null;
+                        object.totalSize = 0;
+                        object.offset = 0;
+                        if (options.bytes === String)
+                            object.data = "";
+                        else {
+                            object.data = [];
+                            if (options.bytes !== Array)
+                                object.data = $util.newBuffer(object.data);
+                        }
+                        object.commit = false;
+                        object.mode = options.enums === String ? "SETTING_WRITE_MODE_MEMORY" : 0;
+                    }
+                    if (message.setting != null && Object.hasOwnProperty.call(message, "setting"))
+                        object.setting = $root.cormoran.zmk.custom_settings.SettingRef.toObject(message.setting, options, q + 1);
+                    if (message.totalSize != null && Object.hasOwnProperty.call(message, "totalSize"))
+                        object.totalSize = message.totalSize;
+                    if (message.offset != null && Object.hasOwnProperty.call(message, "offset"))
+                        object.offset = message.offset;
+                    if (message.data != null && Object.hasOwnProperty.call(message, "data"))
+                        object.data = options.bytes === String ? $util.base64.encode(message.data, 0, message.data.length) : options.bytes === Array ? Array.prototype.slice.call(message.data) : message.data;
+                    if (message.commit != null && Object.hasOwnProperty.call(message, "commit"))
+                        object.commit = message.commit;
+                    if (message.mode != null && Object.hasOwnProperty.call(message, "mode"))
+                        object.mode = options.enums === String ? $root.cormoran.zmk.custom_settings.SettingWriteMode[message.mode] === undefined ? message.mode : $root.cormoran.zmk.custom_settings.SettingWriteMode[message.mode] : message.mode;
+                    return object;
+                };
+
+                WriteValueChunkRequest.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return WriteValueChunkRequest;
+            })();
+
+            custom_settings.Request = (function() {
+
+                function Request(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                Request.prototype.listSettings = null;
+                Request.prototype.getSetting = null;
+                Request.prototype.writeSetting = null;
+                Request.prototype.saveSettings = null;
+                Request.prototype.discardSettings = null;
+                Request.prototype.resetSettings = null;
+                Request.prototype.pushBackArray = null;
+                Request.prototype.popBackArray = null;
+                Request.prototype.writeValueChunk = null;
+                Request.prototype.createSetting = null;
+                Request.prototype.deleteSetting = null;
+
+                let $oneOfFields;
+
+                Object.defineProperty(Request.prototype, "requestType", {
+                    get: $util.oneOfGetter($oneOfFields = ["listSettings", "getSetting", "writeSetting", "saveSettings", "discardSettings", "resetSettings", "pushBackArray", "popBackArray", "writeValueChunk", "createSetting", "deleteSetting"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                Request.create = function create(properties) {
+                    return new Request(properties);
+                };
+
+                Request.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.listSettings != null && Object.hasOwnProperty.call(message, "listSettings"))
+                        $root.cormoran.zmk.custom_settings.ListSettingsRequest.encode(message.listSettings, writer.uint32(10).fork(), q + 1).ldelim();
+                    if (message.getSetting != null && Object.hasOwnProperty.call(message, "getSetting"))
+                        $root.cormoran.zmk.custom_settings.GetSettingRequest.encode(message.getSetting, writer.uint32(18).fork(), q + 1).ldelim();
+                    if (message.writeSetting != null && Object.hasOwnProperty.call(message, "writeSetting"))
+                        $root.cormoran.zmk.custom_settings.WriteSettingRequest.encode(message.writeSetting, writer.uint32(26).fork(), q + 1).ldelim();
+                    if (message.saveSettings != null && Object.hasOwnProperty.call(message, "saveSettings"))
+                        $root.cormoran.zmk.custom_settings.SaveSettingsRequest.encode(message.saveSettings, writer.uint32(34).fork(), q + 1).ldelim();
+                    if (message.discardSettings != null && Object.hasOwnProperty.call(message, "discardSettings"))
+                        $root.cormoran.zmk.custom_settings.DiscardSettingsRequest.encode(message.discardSettings, writer.uint32(42).fork(), q + 1).ldelim();
+                    if (message.resetSettings != null && Object.hasOwnProperty.call(message, "resetSettings"))
+                        $root.cormoran.zmk.custom_settings.ResetSettingsRequest.encode(message.resetSettings, writer.uint32(50).fork(), q + 1).ldelim();
+                    if (message.pushBackArray != null && Object.hasOwnProperty.call(message, "pushBackArray"))
+                        $root.cormoran.zmk.custom_settings.PushBackArrayRequest.encode(message.pushBackArray, writer.uint32(58).fork(), q + 1).ldelim();
+                    if (message.popBackArray != null && Object.hasOwnProperty.call(message, "popBackArray"))
+                        $root.cormoran.zmk.custom_settings.PopBackArrayRequest.encode(message.popBackArray, writer.uint32(66).fork(), q + 1).ldelim();
+                    if (message.writeValueChunk != null && Object.hasOwnProperty.call(message, "writeValueChunk"))
+                        $root.cormoran.zmk.custom_settings.WriteValueChunkRequest.encode(message.writeValueChunk, writer.uint32(82).fork(), q + 1).ldelim();
+                    if (message.createSetting != null && Object.hasOwnProperty.call(message, "createSetting"))
+                        $root.cormoran.zmk.custom_settings.CreateSettingRequest.encode(message.createSetting, writer.uint32(90).fork(), q + 1).ldelim();
+                    if (message.deleteSetting != null && Object.hasOwnProperty.call(message, "deleteSetting"))
+                        $root.cormoran.zmk.custom_settings.DeleteSettingRequest.encode(message.deleteSetting, writer.uint32(98).fork(), q + 1).ldelim();
+                    return writer;
+                };
+
+                Request.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.Request();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.listSettings = $root.cormoran.zmk.custom_settings.ListSettingsRequest.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 2: {
+                                message.getSetting = $root.cormoran.zmk.custom_settings.GetSettingRequest.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 3: {
+                                message.writeSetting = $root.cormoran.zmk.custom_settings.WriteSettingRequest.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 4: {
+                                message.saveSettings = $root.cormoran.zmk.custom_settings.SaveSettingsRequest.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 5: {
+                                message.discardSettings = $root.cormoran.zmk.custom_settings.DiscardSettingsRequest.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 6: {
+                                message.resetSettings = $root.cormoran.zmk.custom_settings.ResetSettingsRequest.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 7: {
+                                message.pushBackArray = $root.cormoran.zmk.custom_settings.PushBackArrayRequest.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 8: {
+                                message.popBackArray = $root.cormoran.zmk.custom_settings.PopBackArrayRequest.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 10: {
+                                message.writeValueChunk = $root.cormoran.zmk.custom_settings.WriteValueChunkRequest.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 11: {
+                                message.createSetting = $root.cormoran.zmk.custom_settings.CreateSettingRequest.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 12: {
+                                message.deleteSetting = $root.cormoran.zmk.custom_settings.DeleteSettingRequest.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                Request.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.Request)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.Request: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.Request();
+                    if (object.listSettings != null) {
+                        if (!$util.isObject(object.listSettings))
+                            throw TypeError(".cormoran.zmk.custom_settings.Request.listSettings: object expected");
+                        message.listSettings = $root.cormoran.zmk.custom_settings.ListSettingsRequest.fromObject(object.listSettings, long + 1);
+                    }
+                    if (object.getSetting != null) {
+                        if (!$util.isObject(object.getSetting))
+                            throw TypeError(".cormoran.zmk.custom_settings.Request.getSetting: object expected");
+                        message.getSetting = $root.cormoran.zmk.custom_settings.GetSettingRequest.fromObject(object.getSetting, long + 1);
+                    }
+                    if (object.writeSetting != null) {
+                        if (!$util.isObject(object.writeSetting))
+                            throw TypeError(".cormoran.zmk.custom_settings.Request.writeSetting: object expected");
+                        message.writeSetting = $root.cormoran.zmk.custom_settings.WriteSettingRequest.fromObject(object.writeSetting, long + 1);
+                    }
+                    if (object.saveSettings != null) {
+                        if (!$util.isObject(object.saveSettings))
+                            throw TypeError(".cormoran.zmk.custom_settings.Request.saveSettings: object expected");
+                        message.saveSettings = $root.cormoran.zmk.custom_settings.SaveSettingsRequest.fromObject(object.saveSettings, long + 1);
+                    }
+                    if (object.discardSettings != null) {
+                        if (!$util.isObject(object.discardSettings))
+                            throw TypeError(".cormoran.zmk.custom_settings.Request.discardSettings: object expected");
+                        message.discardSettings = $root.cormoran.zmk.custom_settings.DiscardSettingsRequest.fromObject(object.discardSettings, long + 1);
+                    }
+                    if (object.resetSettings != null) {
+                        if (!$util.isObject(object.resetSettings))
+                            throw TypeError(".cormoran.zmk.custom_settings.Request.resetSettings: object expected");
+                        message.resetSettings = $root.cormoran.zmk.custom_settings.ResetSettingsRequest.fromObject(object.resetSettings, long + 1);
+                    }
+                    if (object.pushBackArray != null) {
+                        if (!$util.isObject(object.pushBackArray))
+                            throw TypeError(".cormoran.zmk.custom_settings.Request.pushBackArray: object expected");
+                        message.pushBackArray = $root.cormoran.zmk.custom_settings.PushBackArrayRequest.fromObject(object.pushBackArray, long + 1);
+                    }
+                    if (object.popBackArray != null) {
+                        if (!$util.isObject(object.popBackArray))
+                            throw TypeError(".cormoran.zmk.custom_settings.Request.popBackArray: object expected");
+                        message.popBackArray = $root.cormoran.zmk.custom_settings.PopBackArrayRequest.fromObject(object.popBackArray, long + 1);
+                    }
+                    if (object.writeValueChunk != null) {
+                        if (!$util.isObject(object.writeValueChunk))
+                            throw TypeError(".cormoran.zmk.custom_settings.Request.writeValueChunk: object expected");
+                        message.writeValueChunk = $root.cormoran.zmk.custom_settings.WriteValueChunkRequest.fromObject(object.writeValueChunk, long + 1);
+                    }
+                    if (object.createSetting != null) {
+                        if (!$util.isObject(object.createSetting))
+                            throw TypeError(".cormoran.zmk.custom_settings.Request.createSetting: object expected");
+                        message.createSetting = $root.cormoran.zmk.custom_settings.CreateSettingRequest.fromObject(object.createSetting, long + 1);
+                    }
+                    if (object.deleteSetting != null) {
+                        if (!$util.isObject(object.deleteSetting))
+                            throw TypeError(".cormoran.zmk.custom_settings.Request.deleteSetting: object expected");
+                        message.deleteSetting = $root.cormoran.zmk.custom_settings.DeleteSettingRequest.fromObject(object.deleteSetting, long + 1);
+                    }
+                    return message;
+                };
+
+                Request.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (message.listSettings != null && Object.hasOwnProperty.call(message, "listSettings")) {
+                        object.listSettings = $root.cormoran.zmk.custom_settings.ListSettingsRequest.toObject(message.listSettings, options, q + 1);
+                        if (options.oneofs)
+                            object.requestType = "listSettings";
+                    }
+                    if (message.getSetting != null && Object.hasOwnProperty.call(message, "getSetting")) {
+                        object.getSetting = $root.cormoran.zmk.custom_settings.GetSettingRequest.toObject(message.getSetting, options, q + 1);
+                        if (options.oneofs)
+                            object.requestType = "getSetting";
+                    }
+                    if (message.writeSetting != null && Object.hasOwnProperty.call(message, "writeSetting")) {
+                        object.writeSetting = $root.cormoran.zmk.custom_settings.WriteSettingRequest.toObject(message.writeSetting, options, q + 1);
+                        if (options.oneofs)
+                            object.requestType = "writeSetting";
+                    }
+                    if (message.saveSettings != null && Object.hasOwnProperty.call(message, "saveSettings")) {
+                        object.saveSettings = $root.cormoran.zmk.custom_settings.SaveSettingsRequest.toObject(message.saveSettings, options, q + 1);
+                        if (options.oneofs)
+                            object.requestType = "saveSettings";
+                    }
+                    if (message.discardSettings != null && Object.hasOwnProperty.call(message, "discardSettings")) {
+                        object.discardSettings = $root.cormoran.zmk.custom_settings.DiscardSettingsRequest.toObject(message.discardSettings, options, q + 1);
+                        if (options.oneofs)
+                            object.requestType = "discardSettings";
+                    }
+                    if (message.resetSettings != null && Object.hasOwnProperty.call(message, "resetSettings")) {
+                        object.resetSettings = $root.cormoran.zmk.custom_settings.ResetSettingsRequest.toObject(message.resetSettings, options, q + 1);
+                        if (options.oneofs)
+                            object.requestType = "resetSettings";
+                    }
+                    if (message.pushBackArray != null && Object.hasOwnProperty.call(message, "pushBackArray")) {
+                        object.pushBackArray = $root.cormoran.zmk.custom_settings.PushBackArrayRequest.toObject(message.pushBackArray, options, q + 1);
+                        if (options.oneofs)
+                            object.requestType = "pushBackArray";
+                    }
+                    if (message.popBackArray != null && Object.hasOwnProperty.call(message, "popBackArray")) {
+                        object.popBackArray = $root.cormoran.zmk.custom_settings.PopBackArrayRequest.toObject(message.popBackArray, options, q + 1);
+                        if (options.oneofs)
+                            object.requestType = "popBackArray";
+                    }
+                    if (message.writeValueChunk != null && Object.hasOwnProperty.call(message, "writeValueChunk")) {
+                        object.writeValueChunk = $root.cormoran.zmk.custom_settings.WriteValueChunkRequest.toObject(message.writeValueChunk, options, q + 1);
+                        if (options.oneofs)
+                            object.requestType = "writeValueChunk";
+                    }
+                    if (message.createSetting != null && Object.hasOwnProperty.call(message, "createSetting")) {
+                        object.createSetting = $root.cormoran.zmk.custom_settings.CreateSettingRequest.toObject(message.createSetting, options, q + 1);
+                        if (options.oneofs)
+                            object.requestType = "createSetting";
+                    }
+                    if (message.deleteSetting != null && Object.hasOwnProperty.call(message, "deleteSetting")) {
+                        object.deleteSetting = $root.cormoran.zmk.custom_settings.DeleteSettingRequest.toObject(message.deleteSetting, options, q + 1);
+                        if (options.oneofs)
+                            object.requestType = "deleteSetting";
+                    }
+                    return object;
+                };
+
+                Request.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return Request;
+            })();
+
+            custom_settings.ErrorResponse = (function() {
+
+                function ErrorResponse(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                ErrorResponse.prototype.message = "";
+
+                ErrorResponse.create = function create(properties) {
+                    return new ErrorResponse(properties);
+                };
+
+                ErrorResponse.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.message != null && Object.hasOwnProperty.call(message, "message"))
+                        writer.uint32(10).string(message.message);
+                    return writer;
+                };
+
+                ErrorResponse.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.ErrorResponse();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.message = reader.string();
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                ErrorResponse.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.ErrorResponse)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.ErrorResponse: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.ErrorResponse();
+                    if (object.message != null)
+                        message.message = String(object.message);
+                    return message;
+                };
+
+                ErrorResponse.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (options.defaults)
+                        object.message = "";
+                    if (message.message != null && Object.hasOwnProperty.call(message, "message"))
+                        object.message = message.message;
+                    return object;
+                };
+
+                ErrorResponse.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return ErrorResponse;
+            })();
+
+            custom_settings.StatusResponse = (function() {
+
+                function StatusResponse(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                StatusResponse.prototype.affectedCount = 0;
+                StatusResponse.prototype.message = "";
+
+                StatusResponse.create = function create(properties) {
+                    return new StatusResponse(properties);
+                };
+
+                StatusResponse.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.affectedCount != null && Object.hasOwnProperty.call(message, "affectedCount"))
+                        writer.uint32(8).uint32(message.affectedCount);
+                    if (message.message != null && Object.hasOwnProperty.call(message, "message"))
+                        writer.uint32(18).string(message.message);
+                    return writer;
+                };
+
+                StatusResponse.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.StatusResponse();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.affectedCount = reader.uint32();
+                                break;
+                            }
+                        case 2: {
+                                message.message = reader.string();
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                StatusResponse.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.StatusResponse)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.StatusResponse: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.StatusResponse();
+                    if (object.affectedCount != null)
+                        message.affectedCount = object.affectedCount >>> 0;
+                    if (object.message != null)
+                        message.message = String(object.message);
+                    return message;
+                };
+
+                StatusResponse.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (options.defaults) {
+                        object.affectedCount = 0;
+                        object.message = "";
+                    }
+                    if (message.affectedCount != null && Object.hasOwnProperty.call(message, "affectedCount"))
+                        object.affectedCount = message.affectedCount;
+                    if (message.message != null && Object.hasOwnProperty.call(message, "message"))
+                        object.message = message.message;
+                    return object;
+                };
+
+                StatusResponse.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return StatusResponse;
+            })();
+
+            custom_settings.GetSettingResponse = (function() {
+
+                function GetSettingResponse(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                GetSettingResponse.prototype.setting = null;
+
+                GetSettingResponse.create = function create(properties) {
+                    return new GetSettingResponse(properties);
+                };
+
+                GetSettingResponse.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.setting != null && Object.hasOwnProperty.call(message, "setting"))
+                        $root.cormoran.zmk.custom_settings.Setting.encode(message.setting, writer.uint32(10).fork(), q + 1).ldelim();
+                    return writer;
+                };
+
+                GetSettingResponse.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.GetSettingResponse();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.setting = $root.cormoran.zmk.custom_settings.Setting.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                GetSettingResponse.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.GetSettingResponse)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.GetSettingResponse: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.GetSettingResponse();
+                    if (object.setting != null) {
+                        if (!$util.isObject(object.setting))
+                            throw TypeError(".cormoran.zmk.custom_settings.GetSettingResponse.setting: object expected");
+                        message.setting = $root.cormoran.zmk.custom_settings.Setting.fromObject(object.setting, long + 1);
+                    }
+                    return message;
+                };
+
+                GetSettingResponse.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (options.defaults)
+                        object.setting = null;
+                    if (message.setting != null && Object.hasOwnProperty.call(message, "setting"))
+                        object.setting = $root.cormoran.zmk.custom_settings.Setting.toObject(message.setting, options, q + 1);
+                    return object;
+                };
+
+                GetSettingResponse.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return GetSettingResponse;
+            })();
+
+            custom_settings.Response = (function() {
+
+                function Response(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                Response.prototype.error = null;
+                Response.prototype.status = null;
+                Response.prototype.getSetting = null;
+
+                let $oneOfFields;
+
+                Object.defineProperty(Response.prototype, "responseType", {
+                    get: $util.oneOfGetter($oneOfFields = ["error", "status", "getSetting"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                Response.create = function create(properties) {
+                    return new Response(properties);
+                };
+
+                Response.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.error != null && Object.hasOwnProperty.call(message, "error"))
+                        $root.cormoran.zmk.custom_settings.ErrorResponse.encode(message.error, writer.uint32(10).fork(), q + 1).ldelim();
+                    if (message.status != null && Object.hasOwnProperty.call(message, "status"))
+                        $root.cormoran.zmk.custom_settings.StatusResponse.encode(message.status, writer.uint32(18).fork(), q + 1).ldelim();
+                    if (message.getSetting != null && Object.hasOwnProperty.call(message, "getSetting"))
+                        $root.cormoran.zmk.custom_settings.GetSettingResponse.encode(message.getSetting, writer.uint32(26).fork(), q + 1).ldelim();
+                    return writer;
+                };
+
+                Response.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.Response();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.error = $root.cormoran.zmk.custom_settings.ErrorResponse.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 2: {
+                                message.status = $root.cormoran.zmk.custom_settings.StatusResponse.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        case 3: {
+                                message.getSetting = $root.cormoran.zmk.custom_settings.GetSettingResponse.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                Response.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.Response)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.Response: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.Response();
+                    if (object.error != null) {
+                        if (!$util.isObject(object.error))
+                            throw TypeError(".cormoran.zmk.custom_settings.Response.error: object expected");
+                        message.error = $root.cormoran.zmk.custom_settings.ErrorResponse.fromObject(object.error, long + 1);
+                    }
+                    if (object.status != null) {
+                        if (!$util.isObject(object.status))
+                            throw TypeError(".cormoran.zmk.custom_settings.Response.status: object expected");
+                        message.status = $root.cormoran.zmk.custom_settings.StatusResponse.fromObject(object.status, long + 1);
+                    }
+                    if (object.getSetting != null) {
+                        if (!$util.isObject(object.getSetting))
+                            throw TypeError(".cormoran.zmk.custom_settings.Response.getSetting: object expected");
+                        message.getSetting = $root.cormoran.zmk.custom_settings.GetSettingResponse.fromObject(object.getSetting, long + 1);
+                    }
+                    return message;
+                };
+
+                Response.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (message.error != null && Object.hasOwnProperty.call(message, "error")) {
+                        object.error = $root.cormoran.zmk.custom_settings.ErrorResponse.toObject(message.error, options, q + 1);
+                        if (options.oneofs)
+                            object.responseType = "error";
+                    }
+                    if (message.status != null && Object.hasOwnProperty.call(message, "status")) {
+                        object.status = $root.cormoran.zmk.custom_settings.StatusResponse.toObject(message.status, options, q + 1);
+                        if (options.oneofs)
+                            object.responseType = "status";
+                    }
+                    if (message.getSetting != null && Object.hasOwnProperty.call(message, "getSetting")) {
+                        object.getSetting = $root.cormoran.zmk.custom_settings.GetSettingResponse.toObject(message.getSetting, options, q + 1);
+                        if (options.oneofs)
+                            object.responseType = "getSetting";
+                    }
+                    return object;
+                };
+
+                Response.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return Response;
+            })();
+
+            custom_settings.SettingNotification = (function() {
+
+                function SettingNotification(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                SettingNotification.prototype.kind = 0;
+                SettingNotification.prototype.setting = null;
+
+                SettingNotification.create = function create(properties) {
+                    return new SettingNotification(properties);
+                };
+
+                SettingNotification.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.kind != null && Object.hasOwnProperty.call(message, "kind"))
+                        writer.uint32(8).int32(message.kind);
+                    if (message.setting != null && Object.hasOwnProperty.call(message, "setting"))
+                        $root.cormoran.zmk.custom_settings.Setting.encode(message.setting, writer.uint32(18).fork(), q + 1).ldelim();
+                    return writer;
+                };
+
+                SettingNotification.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.SettingNotification();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.kind = reader.int32();
+                                break;
+                            }
+                        case 2: {
+                                message.setting = $root.cormoran.zmk.custom_settings.Setting.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                SettingNotification.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.SettingNotification)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.SettingNotification: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.SettingNotification();
+                    switch (object.kind) {
+                    default:
+                        if (typeof object.kind === "number") {
+                            message.kind = object.kind;
+                            break;
+                        }
+                        break;
+                    case "SETTING_NOTIFICATION_KIND_LIST_ITEM":
+                    case 0:
+                        message.kind = 0;
+                        break;
+                    case "SETTING_NOTIFICATION_KIND_VALUE_UPDATED":
+                    case 1:
+                        message.kind = 1;
+                        break;
+                    case "SETTING_NOTIFICATION_KIND_SAVED":
+                    case 2:
+                        message.kind = 2;
+                        break;
+                    case "SETTING_NOTIFICATION_KIND_DISCARDED":
+                    case 3:
+                        message.kind = 3;
+                        break;
+                    case "SETTING_NOTIFICATION_KIND_RESET":
+                    case 4:
+                        message.kind = 4;
+                        break;
+                    }
+                    if (object.setting != null) {
+                        if (!$util.isObject(object.setting))
+                            throw TypeError(".cormoran.zmk.custom_settings.SettingNotification.setting: object expected");
+                        message.setting = $root.cormoran.zmk.custom_settings.Setting.fromObject(object.setting, long + 1);
+                    }
+                    return message;
+                };
+
+                SettingNotification.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (options.defaults) {
+                        object.kind = options.enums === String ? "SETTING_NOTIFICATION_KIND_LIST_ITEM" : 0;
+                        object.setting = null;
+                    }
+                    if (message.kind != null && Object.hasOwnProperty.call(message, "kind"))
+                        object.kind = options.enums === String ? $root.cormoran.zmk.custom_settings.SettingNotificationKind[message.kind] === undefined ? message.kind : $root.cormoran.zmk.custom_settings.SettingNotificationKind[message.kind] : message.kind;
+                    if (message.setting != null && Object.hasOwnProperty.call(message, "setting"))
+                        object.setting = $root.cormoran.zmk.custom_settings.Setting.toObject(message.setting, options, q + 1);
+                    return object;
+                };
+
+                SettingNotification.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return SettingNotification;
+            })();
+
+            custom_settings.Notification = (function() {
+
+                function Notification(properties) {
+                    if (properties)
+                        for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                }
+
+                Notification.prototype.setting = null;
+
+                let $oneOfFields;
+
+                Object.defineProperty(Notification.prototype, "notificationType", {
+                    get: $util.oneOfGetter($oneOfFields = ["setting"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                Notification.create = function create(properties) {
+                    return new Notification(properties);
+                };
+
+                Notification.encode = function encode(message, writer, q) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    if (message.setting != null && Object.hasOwnProperty.call(message, "setting"))
+                        $root.cormoran.zmk.custom_settings.SettingNotification.encode(message.setting, writer.uint32(10).fork(), q + 1).ldelim();
+                    return writer;
+                };
+
+                Notification.decode = function decode(reader, length, error, long) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $Reader.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let end, message;
+                    if (length === undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = new $root.cormoran.zmk.custom_settings.Notification();
+                    while (reader.pos < end) {
+                        let tag = reader.uint32();
+                        if (tag === error)
+                            break;
+                        switch (tag >>> 3) {
+                        case 1: {
+                                message.setting = $root.cormoran.zmk.custom_settings.SettingNotification.decode(reader, reader.uint32(), undefined, long + 1);
+                                break;
+                            }
+                        default:
+                            reader.skipType(tag & 7, long);
+                            break;
+                        }
+                    }
+                    if (length !== undefined) {
+                        if (reader.pos !== end)
+                            throw RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    return message;
+                };
+
+                Notification.fromObject = function fromObject(object, long) {
+                    if (object instanceof $root.cormoran.zmk.custom_settings.Notification)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw TypeError(".cormoran.zmk.custom_settings.Notification: object expected");
+                    if (long === undefined)
+                        long = 0;
+                    if (long > $util.recursionLimit)
+                        throw Error("maximum nesting depth exceeded");
+                    let message = new $root.cormoran.zmk.custom_settings.Notification();
+                    if (object.setting != null) {
+                        if (!$util.isObject(object.setting))
+                            throw TypeError(".cormoran.zmk.custom_settings.Notification.setting: object expected");
+                        message.setting = $root.cormoran.zmk.custom_settings.SettingNotification.fromObject(object.setting, long + 1);
+                    }
+                    return message;
+                };
+
+                Notification.toObject = function toObject(message, options, q) {
+                    if (!options)
+                        options = {};
+                    if (q === undefined)
+                        q = 0;
+                    if (q > $util.recursionLimit)
+                        throw Error("max depth exceeded");
+                    let object = {};
+                    if (message.setting != null && Object.hasOwnProperty.call(message, "setting")) {
+                        object.setting = $root.cormoran.zmk.custom_settings.SettingNotification.toObject(message.setting, options, q + 1);
+                        if (options.oneofs)
+                            object.notificationType = "setting";
+                    }
+                    return object;
+                };
+
+                Notification.prototype.toJSON = function toJSON() {
+                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                return Notification;
+            })();
+
+            return custom_settings;
+        })();
+
+        return zmk;
+    })();
+
     cormoran.default_layer = (function() {
 
         const default_layer = {};
