@@ -21307,6 +21307,7 @@ export const cormoran = $root.cormoran = (() => {
             InputProcessorInfo.prototype.inertiaFastOutputPercent = 0;
             InputProcessorInfo.prototype.inertiaEnabled = false;
             InputProcessorInfo.prototype.inertiaNormalMaxOutput = 0;
+            InputProcessorInfo.prototype.activeLayersTop = false;
 
             InputProcessorInfo.create = function create(properties) {
                 return new InputProcessorInfo(properties);
@@ -21373,6 +21374,8 @@ export const cormoran = $root.cormoran = (() => {
                     writer.uint32(224).bool(message.inertiaEnabled);
                 if (message.inertiaNormalMaxOutput != null && Object.hasOwnProperty.call(message, "inertiaNormalMaxOutput"))
                     writer.uint32(232).uint32(message.inertiaNormalMaxOutput);
+                if (message.activeLayersTop != null && Object.hasOwnProperty.call(message, "activeLayersTop"))
+                    writer.uint32(240).bool(message.activeLayersTop);
                 return writer;
             };
 
@@ -21507,6 +21510,10 @@ export const cormoran = $root.cormoran = (() => {
                             message.inertiaNormalMaxOutput = reader.uint32();
                             break;
                         }
+                    case 30: {
+                            message.activeLayersTop = reader.bool();
+                            break;
+                        }
                     default:
                         reader.skipType(tag & 7, long);
                         break;
@@ -21602,6 +21609,8 @@ export const cormoran = $root.cormoran = (() => {
                     message.inertiaEnabled = Boolean(object.inertiaEnabled);
                 if (object.inertiaNormalMaxOutput != null)
                     message.inertiaNormalMaxOutput = object.inertiaNormalMaxOutput >>> 0;
+                if (object.activeLayersTop != null)
+                    message.activeLayersTop = Boolean(object.activeLayersTop);
                 return message;
             };
 
@@ -21641,6 +21650,7 @@ export const cormoran = $root.cormoran = (() => {
                     object.inertiaFastOutputPercent = 0;
                     object.inertiaEnabled = false;
                     object.inertiaNormalMaxOutput = 0;
+                    object.activeLayersTop = false;
                 }
                 if (message.id != null && Object.hasOwnProperty.call(message, "id"))
                     object.id = message.id;
@@ -21696,6 +21706,8 @@ export const cormoran = $root.cormoran = (() => {
                     object.inertiaEnabled = message.inertiaEnabled;
                 if (message.inertiaNormalMaxOutput != null && Object.hasOwnProperty.call(message, "inertiaNormalMaxOutput"))
                     object.inertiaNormalMaxOutput = message.inertiaNormalMaxOutput;
+                if (message.activeLayersTop != null && Object.hasOwnProperty.call(message, "activeLayersTop"))
+                    object.activeLayersTop = message.activeLayersTop;
                 return object;
             };
 

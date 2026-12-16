@@ -89,7 +89,7 @@ SOFTWARE.
 
 ## zmk-module-runtime-input-processor
 
-From https://github.com/cormoran/zmk-module-runtime-input-processor at decf628 (proto/cormoran/rip/custom.proto).
+From https://github.com/cormoran/zmk-module-runtime-input-processor at decf628 (proto/cormoran/rip/custom.proto), with `active_layers_top` from the 4mplelab fork (https://github.com/4mplelab/zmk-module-runtime-input-processor, feature/active-layers-top).
 
 ```
 MIT License
