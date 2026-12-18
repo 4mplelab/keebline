@@ -1071,6 +1071,7 @@ export const cormoran = $root.cormoran = (() => {
 
             SensorInfo.prototype.index = 0;
             SensorInfo.prototype.name = "";
+            SensorInfo.prototype.clicks = 0;
 
             SensorInfo.create = function create(properties) {
                 return new SensorInfo(properties);
@@ -1087,6 +1088,8 @@ export const cormoran = $root.cormoran = (() => {
                     writer.uint32(8).uint32(message.index);
                 if (message.name != null && Object.hasOwnProperty.call(message, "name"))
                     writer.uint32(18).string(message.name);
+                if (message.clicks != null && Object.hasOwnProperty.call(message, "clicks"))
+                    writer.uint32(24).uint32(message.clicks);
                 return writer;
             };
 
@@ -1121,6 +1124,10 @@ export const cormoran = $root.cormoran = (() => {
                             message.name = reader.string();
                             break;
                         }
+                    case 3: {
+                            message.clicks = reader.uint32();
+                            break;
+                        }
                     default:
                         reader.skipType(tag & 7, long);
                         break;
@@ -1148,6 +1155,8 @@ export const cormoran = $root.cormoran = (() => {
                     message.index = object.index >>> 0;
                 if (object.name != null)
                     message.name = String(object.name);
+                if (object.clicks != null)
+                    message.clicks = object.clicks >>> 0;
                 return message;
             };
 
@@ -1162,11 +1171,14 @@ export const cormoran = $root.cormoran = (() => {
                 if (options.defaults) {
                     object.index = 0;
                     object.name = "";
+                    object.clicks = 0;
                 }
                 if (message.index != null && Object.hasOwnProperty.call(message, "index"))
                     object.index = message.index;
                 if (message.name != null && Object.hasOwnProperty.call(message, "name"))
                     object.name = message.name;
+                if (message.clicks != null && Object.hasOwnProperty.call(message, "clicks"))
+                    object.clicks = message.clicks;
                 return object;
             };
 
@@ -1175,6 +1187,227 @@ export const cormoran = $root.cormoran = (() => {
             };
 
             return SensorInfo;
+        })();
+
+        rsr.SetSensorClicksRequest = (function() {
+
+            function SetSensorClicksRequest(properties) {
+                if (properties)
+                    for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            SetSensorClicksRequest.prototype.sensorIndex = 0;
+            SetSensorClicksRequest.prototype.clicks = 0;
+
+            SetSensorClicksRequest.create = function create(properties) {
+                return new SetSensorClicksRequest(properties);
+            };
+
+            SetSensorClicksRequest.encode = function encode(message, writer, q) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (message.sensorIndex != null && Object.hasOwnProperty.call(message, "sensorIndex"))
+                    writer.uint32(8).uint32(message.sensorIndex);
+                if (message.clicks != null && Object.hasOwnProperty.call(message, "clicks"))
+                    writer.uint32(16).uint32(message.clicks);
+                return writer;
+            };
+
+            SetSensorClicksRequest.decode = function decode(reader, length, error, long) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (long === undefined)
+                    long = 0;
+                if (long > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                let end, message;
+                if (length === undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = new $root.cormoran.rsr.SetSensorClicksRequest();
+                while (reader.pos < end) {
+                    let tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            message.sensorIndex = reader.uint32();
+                            break;
+                        }
+                    case 2: {
+                            message.clicks = reader.uint32();
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7, long);
+                        break;
+                    }
+                }
+                if (length !== undefined) {
+                    if (reader.pos !== end)
+                        throw RangeError("index out of range");
+                    reader.len = length;
+                }
+                return message;
+            };
+
+            SetSensorClicksRequest.fromObject = function fromObject(object, long) {
+                if (object instanceof $root.cormoran.rsr.SetSensorClicksRequest)
+                    return object;
+                if (!$util.isObject(object))
+                    throw TypeError(".cormoran.rsr.SetSensorClicksRequest: object expected");
+                if (long === undefined)
+                    long = 0;
+                if (long > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                let message = new $root.cormoran.rsr.SetSensorClicksRequest();
+                if (object.sensorIndex != null)
+                    message.sensorIndex = object.sensorIndex >>> 0;
+                if (object.clicks != null)
+                    message.clicks = object.clicks >>> 0;
+                return message;
+            };
+
+            SetSensorClicksRequest.toObject = function toObject(message, options, q) {
+                if (!options)
+                    options = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                let object = {};
+                if (options.defaults) {
+                    object.sensorIndex = 0;
+                    object.clicks = 0;
+                }
+                if (message.sensorIndex != null && Object.hasOwnProperty.call(message, "sensorIndex"))
+                    object.sensorIndex = message.sensorIndex;
+                if (message.clicks != null && Object.hasOwnProperty.call(message, "clicks"))
+                    object.clicks = message.clicks;
+                return object;
+            };
+
+            SetSensorClicksRequest.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            return SetSensorClicksRequest;
+        })();
+
+        rsr.SetSensorClicksResponse = (function() {
+
+            function SetSensorClicksResponse(properties) {
+                if (properties)
+                    for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            SetSensorClicksResponse.prototype.success = false;
+
+            SetSensorClicksResponse.create = function create(properties) {
+                return new SetSensorClicksResponse(properties);
+            };
+
+            SetSensorClicksResponse.encode = function encode(message, writer, q) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                if (message.success != null && Object.hasOwnProperty.call(message, "success"))
+                    writer.uint32(8).bool(message.success);
+                return writer;
+            };
+
+            SetSensorClicksResponse.decode = function decode(reader, length, error, long) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (long === undefined)
+                    long = 0;
+                if (long > $Reader.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                let end, message;
+                if (length === undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = new $root.cormoran.rsr.SetSensorClicksResponse();
+                while (reader.pos < end) {
+                    let tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            message.success = reader.bool();
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7, long);
+                        break;
+                    }
+                }
+                if (length !== undefined) {
+                    if (reader.pos !== end)
+                        throw RangeError("index out of range");
+                    reader.len = length;
+                }
+                return message;
+            };
+
+            SetSensorClicksResponse.fromObject = function fromObject(object, long) {
+                if (object instanceof $root.cormoran.rsr.SetSensorClicksResponse)
+                    return object;
+                if (!$util.isObject(object))
+                    throw TypeError(".cormoran.rsr.SetSensorClicksResponse: object expected");
+                if (long === undefined)
+                    long = 0;
+                if (long > $util.recursionLimit)
+                    throw Error("maximum nesting depth exceeded");
+                let message = new $root.cormoran.rsr.SetSensorClicksResponse();
+                if (object.success != null)
+                    message.success = Boolean(object.success);
+                return message;
+            };
+
+            SetSensorClicksResponse.toObject = function toObject(message, options, q) {
+                if (!options)
+                    options = {};
+                if (q === undefined)
+                    q = 0;
+                if (q > $util.recursionLimit)
+                    throw Error("max depth exceeded");
+                let object = {};
+                if (options.defaults)
+                    object.success = false;
+                if (message.success != null && Object.hasOwnProperty.call(message, "success"))
+                    object.success = message.success;
+                return object;
+            };
+
+            SetSensorClicksResponse.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            return SetSensorClicksResponse;
         })();
 
         rsr.GetSensorsResponse = (function() {
@@ -1309,11 +1542,12 @@ export const cormoran = $root.cormoran = (() => {
             Request.prototype.setLayerCcwBinding = null;
             Request.prototype.getAllLayerBindings = null;
             Request.prototype.getSensors = null;
+            Request.prototype.setSensorClicks = null;
 
             let $oneOfFields;
 
             Object.defineProperty(Request.prototype, "requestType", {
-                get: $util.oneOfGetter($oneOfFields = ["setLayerCwBinding", "setLayerCcwBinding", "getAllLayerBindings", "getSensors"]),
+                get: $util.oneOfGetter($oneOfFields = ["setLayerCwBinding", "setLayerCcwBinding", "getAllLayerBindings", "getSensors", "setSensorClicks"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -1336,6 +1570,8 @@ export const cormoran = $root.cormoran = (() => {
                     $root.cormoran.rsr.GetAllLayerBindingsRequest.encode(message.getAllLayerBindings, writer.uint32(26).fork(), q + 1).ldelim();
                 if (message.getSensors != null && Object.hasOwnProperty.call(message, "getSensors"))
                     $root.cormoran.rsr.GetSensorsRequest.encode(message.getSensors, writer.uint32(34).fork(), q + 1).ldelim();
+                if (message.setSensorClicks != null && Object.hasOwnProperty.call(message, "setSensorClicks"))
+                    $root.cormoran.rsr.SetSensorClicksRequest.encode(message.setSensorClicks, writer.uint32(42).fork(), q + 1).ldelim();
                 return writer;
             };
 
@@ -1376,6 +1612,10 @@ export const cormoran = $root.cormoran = (() => {
                         }
                     case 4: {
                             message.getSensors = $root.cormoran.rsr.GetSensorsRequest.decode(reader, reader.uint32(), undefined, long + 1);
+                            break;
+                        }
+                    case 5: {
+                            message.setSensorClicks = $root.cormoran.rsr.SetSensorClicksRequest.decode(reader, reader.uint32(), undefined, long + 1);
                             break;
                         }
                     default:
@@ -1421,6 +1661,11 @@ export const cormoran = $root.cormoran = (() => {
                         throw TypeError(".cormoran.rsr.Request.getSensors: object expected");
                     message.getSensors = $root.cormoran.rsr.GetSensorsRequest.fromObject(object.getSensors, long + 1);
                 }
+                if (object.setSensorClicks != null) {
+                    if (!$util.isObject(object.setSensorClicks))
+                        throw TypeError(".cormoran.rsr.Request.setSensorClicks: object expected");
+                    message.setSensorClicks = $root.cormoran.rsr.SetSensorClicksRequest.fromObject(object.setSensorClicks, long + 1);
+                }
                 return message;
             };
 
@@ -1451,6 +1696,11 @@ export const cormoran = $root.cormoran = (() => {
                     object.getSensors = $root.cormoran.rsr.GetSensorsRequest.toObject(message.getSensors, options, q + 1);
                     if (options.oneofs)
                         object.requestType = "getSensors";
+                }
+                if (message.setSensorClicks != null && Object.hasOwnProperty.call(message, "setSensorClicks")) {
+                    object.setSensorClicks = $root.cormoran.rsr.SetSensorClicksRequest.toObject(message.setSensorClicks, options, q + 1);
+                    if (options.oneofs)
+                        object.requestType = "setSensorClicks";
                 }
                 return object;
             };
@@ -1580,11 +1830,12 @@ export const cormoran = $root.cormoran = (() => {
             Response.prototype.setLayerCcwBinding = null;
             Response.prototype.getAllLayerBindings = null;
             Response.prototype.getSensors = null;
+            Response.prototype.setSensorClicks = null;
 
             let $oneOfFields;
 
             Object.defineProperty(Response.prototype, "responseType", {
-                get: $util.oneOfGetter($oneOfFields = ["error", "setLayerCwBinding", "setLayerCcwBinding", "getAllLayerBindings", "getSensors"]),
+                get: $util.oneOfGetter($oneOfFields = ["error", "setLayerCwBinding", "setLayerCcwBinding", "getAllLayerBindings", "getSensors", "setSensorClicks"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -1609,6 +1860,8 @@ export const cormoran = $root.cormoran = (() => {
                     $root.cormoran.rsr.GetAllLayerBindingsResponse.encode(message.getAllLayerBindings, writer.uint32(34).fork(), q + 1).ldelim();
                 if (message.getSensors != null && Object.hasOwnProperty.call(message, "getSensors"))
                     $root.cormoran.rsr.GetSensorsResponse.encode(message.getSensors, writer.uint32(42).fork(), q + 1).ldelim();
+                if (message.setSensorClicks != null && Object.hasOwnProperty.call(message, "setSensorClicks"))
+                    $root.cormoran.rsr.SetSensorClicksResponse.encode(message.setSensorClicks, writer.uint32(50).fork(), q + 1).ldelim();
                 return writer;
             };
 
@@ -1653,6 +1906,10 @@ export const cormoran = $root.cormoran = (() => {
                         }
                     case 5: {
                             message.getSensors = $root.cormoran.rsr.GetSensorsResponse.decode(reader, reader.uint32(), undefined, long + 1);
+                            break;
+                        }
+                    case 6: {
+                            message.setSensorClicks = $root.cormoran.rsr.SetSensorClicksResponse.decode(reader, reader.uint32(), undefined, long + 1);
                             break;
                         }
                     default:
@@ -1703,6 +1960,11 @@ export const cormoran = $root.cormoran = (() => {
                         throw TypeError(".cormoran.rsr.Response.getSensors: object expected");
                     message.getSensors = $root.cormoran.rsr.GetSensorsResponse.fromObject(object.getSensors, long + 1);
                 }
+                if (object.setSensorClicks != null) {
+                    if (!$util.isObject(object.setSensorClicks))
+                        throw TypeError(".cormoran.rsr.Response.setSensorClicks: object expected");
+                    message.setSensorClicks = $root.cormoran.rsr.SetSensorClicksResponse.fromObject(object.setSensorClicks, long + 1);
+                }
                 return message;
             };
 
@@ -1738,6 +2000,11 @@ export const cormoran = $root.cormoran = (() => {
                     object.getSensors = $root.cormoran.rsr.GetSensorsResponse.toObject(message.getSensors, options, q + 1);
                     if (options.oneofs)
                         object.responseType = "getSensors";
+                }
+                if (message.setSensorClicks != null && Object.hasOwnProperty.call(message, "setSensorClicks")) {
+                    object.setSensorClicks = $root.cormoran.rsr.SetSensorClicksResponse.toObject(message.setSensorClicks, options, q + 1);
+                    if (options.oneofs)
+                        object.responseType = "setSensorClicks";
                 }
                 return object;
             };

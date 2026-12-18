@@ -117,7 +117,7 @@ SOFTWARE.
 
 ## zmk-behavior-runtime-sensor-rotate
 
-From https://github.com/cormoran/zmk-behavior-runtime-sensor-rotate at 8b1125e (proto/cormoran/rsr/custom.proto).
+From https://github.com/4mplelab/zmk-behavior-runtime-sensor-rotate (a fork of cormoran/zmk-behavior-runtime-sensor-rotate) at 3f69433 on feature/clicks-per-trigger (proto/cormoran/rsr/custom.proto).
 
 ```
 MIT License
