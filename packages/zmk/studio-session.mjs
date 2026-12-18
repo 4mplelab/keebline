@@ -9,7 +9,7 @@ export async function createStudioSession(transport){
  // at a random number, so two apps (both counting from 0) do not use the same ones. An answer to no request of ours
  // means another app is talking to the keyboard: onForeign tells the app (Keymap Viewer then steps aside).
  let wireId=Math.floor(Math.random()*0x7fff0000)>>>0,queue=Promise.resolve();
- const pending=new Map(),responses=connection.request_response_readable.getReader();
+ const pending=new Map(),late=new Set(),responses=connection.request_response_readable.getReader();
  void(async()=>{try{while(true){const {done,value}=await responses.read();if(done)break;
    // Official ZMK answers a request for a subsystem it does not have (custom.listCustomSubsystems) with RPC_NOT_FOUND
    // and no request id (app/src/studio/rpc.c handle_request returns before it copies the id). We send one request at a
@@ -17,27 +17,31 @@ export async function createStudioSession(transport){
    let id=value?.requestId;if(!pending.has(id)&&!id&&value?.meta&&pending.size===1)id=pending.keys().next().value;
    const answer=pending.get(id);
    if(answer){pending.delete(id);answer(value);}
+   // An answer to a call of ours that timed out with the connection kept open (rpc's keepOpen): not another app's.
+   else if(late.delete(id)){}
    else{diagnostic('ほかのアプリへの応答を受信',{level:'warn',action:'rpc-foreign'});for(const listener of foreignListeners)try{listener();}catch{}}
  }}catch{}finally{responses.releaseLock();for(const answer of pending.values())answer(null);pending.clear();}})();
  // One request at a time, as call_rpc did (the firmware answers in order; the readers are simpler).
- function callRpc(request){
+ function callRpc(request,ms=8000,keepOpen=false){
   const run=async()=>{
    const id=wireId=(wireId+1)>>>0,answered=new Promise(resolve=>pending.set(id,resolve)),writer=connection.request_writable.getWriter();
    try{await writer.write({...request,requestId:id});}finally{writer.releaseLock();}
-   try{const value=await deadline(answered);if(!value)throw Error('応答がありません');
+   let timedOut=false;
+   try{const value=await deadline(answered,ms).catch(e=>{timedOut=true;throw e;});if(!value)throw Error('応答がありません');
      if(value.meta?.noResponse)throw Error('応答がありません');if(value.meta?.simpleError!==undefined)throw Error(`キーボードがエラーを返しました（${value.meta.simpleError}）`);return value;}
-   finally{pending.delete(id);}
+   finally{pending.delete(id);if(timedOut&&keepOpen){late.add(id);if(late.size>64)late.delete(late.values().next().value);}}
   };
   const result=queue.then(run,run);queue=result.catch(()=>{});return result;
  }
  async function close(){if(closingPromise)return closingPromise;closing=true;closingPromise=(async()=>{abortController.abort();await transport.close();})();return closingPromise;}
- async function rpc(request){
+ /** options.timeoutMs (8000), options.keepOpen: a timeout fails this call only (the caller sends it again); else it closes the connection. */
+ async function rpc(request,options={}){const ms=options.timeoutMs??8000,keepOpen=!!options.keepOpen;
   const group=Object.keys(request||{})[0]||'unknown',method=Object.keys(request?.[group]||{})[0]||'unknown',id=++requestId,began=Date.now(),label=`${group}.${method}`;
-  diagnostic('Studioへ要求を送信',{level:'debug',action:'rpc-start',request:label,requestId:id,timeoutMs:8000});
-  try{const response=await callRpc(request);diagnostic('Studioの応答を受信',{level:'debug',action:'rpc-complete',request:label,requestId:id,elapsedMs:Date.now()-began});return response;}
+  diagnostic('Studioへ要求を送信',{level:'debug',action:'rpc-start',request:label,requestId:id,timeoutMs:ms});
+  try{const response=await callRpc(request,ms,keepOpen);diagnostic('Studioの応答を受信',{level:'debug',action:'rpc-complete',request:label,requestId:id,elapsedMs:Date.now()-began});return response;}
   catch(error){
    diagnostic(String(error.message||error),{level:'error',action:'rpc-failed',request:label,requestId:id,elapsedMs:Date.now()-began,code:String(error.message||error).includes('タイムアウト')?'RPC_TIMEOUT':'RPC_FAILED'});
-   if(!closing&&String(error.message||error).includes('タイムアウト')){try{await close();}catch(cleanup){diagnostic(String(cleanup.message||cleanup),{level:'error',action:'rpc-cleanup-failed',request:label,requestId:id});}finally{for(const listener of closedListeners)listener();}}
+   if(!closing&&!keepOpen&&String(error.message||error).includes('タイムアウト')){try{await close();}catch(cleanup){diagnostic(String(cleanup.message||cleanup),{level:'error',action:'rpc-cleanup-failed',request:label,requestId:id});}finally{for(const listener of closedListeners)listener();}}
    throw error;
   }
  }
@@ -48,7 +52,7 @@ export async function createStudioSession(transport){
  }}catch{}finally{reader.releaseLock();if(!closing)for(const listener of closedListeners)listener();}})();
  const subsystems=new Map();
  const result={name:transport.label,rpc,find:id=>subsystems.get(id),
-   async custom(id,codec,request){const sub=subsystems.get(id);if(!sub)throw Error('未対応の通知機能です');const response=await rpc({custom:{call:{subsystemIndex:sub.index,payload:codec.encode(request)}}});const payload=response.custom?.call?.payload;if(!payload)throw Error('応答がありません');return codec.decode(payload);},
+   async custom(id,codec,request,options){const sub=subsystems.get(id);if(!sub)throw Error('未対応の通知機能です');const response=await rpc({custom:{call:{subsystemIndex:sub.index,payload:codec.encode(request)}}},options);const payload=response.custom?.call?.payload;if(!payload)throw Error('応答がありません');return codec.decode(payload);},
    subscribe(id,callback){const sub=subsystems.get(id);if(!sub)throw Error('未対応');let set=listeners.get(sub.index);if(!set)listeners.set(sub.index,set=new Set());set.add(callback);return()=>set.delete(callback);},
    onLock(callback){lockListeners.add(callback);return()=>lockListeners.delete(callback);},
    /** Another app answered on the same Studio connection (BLE): see the note on the ids above. */

@@ -49,3 +49,16 @@ for(const [name,requestId] of [['no request id, as official ZMK sends it',0],['t
   assert.deepEqual((await session.rpc({keymap:{getKeymap:true}})).keymap.getKeymap.layers,[]);
   await session.close();
  });
+
+test('keepOpen: a call that times out fails alone; its late answer is not another app\'s; the connection stays',async()=>{
+ let hold=null,calls=0;
+ const f=await fixture(request=>request.core?{core:{getDeviceInfo:{name:'LisM'}}}:request.custom?.listCustomSubsystems?{custom:{listCustomSubsystems:{subsystems:[{index:2,identifier:'example'}]}}}
+  :++calls===1?new Promise(r=>hold=()=>r({custom:{call:{payload:new Uint8Array([7])}}})):{custom:{call:{payload:new Uint8Array([8])}}});
+ const session=await f.opening;let foreign=0;session.onForeign(()=>foreign++);
+ const raw={encode:p=>p,decode:p=>p};
+ await assert.rejects(session.custom('example',raw,new Uint8Array([1]),{timeoutMs:5,keepOpen:true}),/タイムアウト/);
+ hold();await new Promise(r=>setImmediate(r));
+ assert.deepEqual([...await session.custom('example',raw,new Uint8Array([2]),{timeoutMs:1000,keepOpen:true})],[8]);
+ assert.equal(foreign,0);assert.equal(f.closed,0);
+ await session.close();
+});
